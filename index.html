@@ -4,194 +4,93 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>STECOLD LTD</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:#0B0D10; color:#fff; }
+    .wrap { max-width:640px; margin:0 auto; padding:24px; }
+    .hdr { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,.12); padding-bottom:14px; }
+    .brand { letter-spacing:.22em; font-weight:700; font-size:20px; }
+    .brand span { color:#B08D57; font-size:24px; }
+    .tabs { display:flex; gap:8px; margin:18px 0; }
+    .btn { border:0; border-radius:6px; padding:10px 14px; font-size:14px; cursor:pointer; background:rgba(255,255,255,.12); color:#fff; }
+    .btn.active { background:#B08D57; color:#000; font-weight:700; }
+    .card { border:1px solid rgba(176,141,87,.4); background:rgba(255,255,255,.03); border-radius:12px; padding:18px; }
+    .muted { color:rgba(255,255,255,.7); font-size:13px; }
+    a { color:#B08D57; }
+    .padlock { position:fixed; right:16px; bottom:16px; width:38px; height:38px; border-radius:999px; border:1px solid rgba(255,255,255,.2); background:#14181F; color:#fff; opacity:0; }
+    .padlock:focus, .padlock:hover, .padlock.open { opacity:.9; }
+    .modal { position:fixed; inset:0; background:rgba(0,0,0,.78); display:none; align-items:center; justify-content:center; padding:16px; }
+    .modal.show { display:flex; }
+    .box { width:100%; max-width:340px; background:#11151C; border:1px solid rgba(255,255,255,.18); border-radius:12px; padding:18px; }
+    input { width:100%; box-sizing:border-box; padding:10px; border-radius:6px; border:1px solid rgba(255,255,255,.2); background:#000; color:#fff; margin:10px 0; }
+  </style>
 </head>
-<body class="bg-[#0B0D10] text-white min-h-screen">
-  <div id="root"></div>
+<body>
+  <div class="wrap">
+    <div class="hdr">
+      <div class="brand">STEC<span>O</span>LD LTD</div>
+      <div class="muted">Est. 2 Oct 1982 · UK</div>
+    </div>
 
-  <script type="text/babel" data-presets="react">
-    const { useState, useEffect } = React;
+    <div class="tabs">
+      <button id="t-over" class="btn active" onclick="showTab('over')">Overview</button>
+      <button id="t-dep" class="btn" onclick="showTab('dep')">Deposit (NGN)</button>
+    </div>
 
-    const ADMIN_PIN = "2905";
+    <div id="p-over" class="card">
+      <h1 style="margin:0 0 8px;font-size:18px;">STECOLD LTD Portal</h1>
+      <p class="muted">Contact: stecoldltd@gmail.com</p>
+    </div>
 
-    function StecoldPortal() {
-      const [tab, setTab] = useState("overview");
-      const [copied, setCopied] = useState(false);
-      const [adminOpen, setAdminOpen] = useState(false);
-      const [unlocked, setUnlocked] = useState(false);
-      const [pinInput, setPinInput] = useState("");
-      const [pinError, setPinError] = useState("");
-      const [showPin, setShowPin] = useState(false);
+    <div id="p-dep" class="card" style="display:none;">
+      <h2 style="margin:0 0 10px;font-size:16px;color:#B08D57;">NGN Deposit Instructions</h2>
+      <p><strong>Account Name:</strong> Queen Oko</p>
+      <p><strong>Account Number:</strong> 9850324487</p>
+      <p><strong>Bank:</strong> Nombank MFB</p>
+      <button class="btn" onclick="copyAcc()">Copy Account Number</button>
+      <span id="copied" class="muted" style="margin-left:8px;"></span>
+      <p class="muted" style="margin-top:12px;">
+        Send payment receipt screenshots on Telegram to <a href="https://t.me/atalie_sterling" target="_blank" rel="noreferrer">@atalie_sterling</a>.
+      </p>
+    </div>
+  </div>
 
-      useEffect(() => {
-        if (!unlocked) return;
-        const timer = setTimeout(() => setUnlocked(false), 5 * 60 * 1000);
-        return () => clearTimeout(timer);
-      }, [unlocked]);
+  <button id="lockBtn" class="padlock" aria-label="Admin" onclick="openModal()">PIN</button>
 
-      const copyDeposit = () => {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText("9850324487").catch(() => {});
-        }
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      };
+  <div id="modal" class="modal">
+    <div class="box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="color:#B08D57;">Admin Access</strong>
+        <button class="btn" style="padding:4px 8px;font-size:12px;" onclick="closeModal()">Close</button>
+      </div>
+      <input id="pin" type="password" placeholder="Enter PIN" />
+      <button class="btn active" style="width:100%;" onclick="checkPin()">Unlock</button>
+      <div id="msg" class="muted" style="margin-top:8px;"></div>
+    </div>
+  </div>
 
-      const handleUnlock = (e) => {
-        e.preventDefault();
-        if (pinInput === ADMIN_PIN) {
-          setUnlocked(true);
-          setPinError("");
-          setPinInput("");
-        } else {
-          setPinError("Incorrect PIN.");
-        }
-      };
-
-      return (
-        <div className="max-w-xl mx-auto p-6 space-y-6 pb-20">
-          <header className="flex items-center justify-between border-b border-white/10 pb-4">
-            <div className="text-xl tracking-[0.22em] font-semibold uppercase">
-              STEC<span className="text-[#B08D57] text-2xl">O</span>LD LTD
-            </div>
-            <span className="text-xs text-white/60">Est. 2 Oct 1982 · UK</span>
-          </header>
-
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => setTab("overview")}
-              className={`px-4 py-2 rounded text-sm ${
-                tab === "overview"
-                  ? "bg-[#B08D57] text-black font-semibold"
-                  : "bg-white/10 text-white"
-              }`}
-            >
-              Overview
-            </button>
-            <button
-              type="button"
-              onClick={() => setTab("deposit")}
-              className={`px-4 py-2 rounded text-sm ${
-                tab === "deposit"
-                  ? "bg-[#B08D57] text-black font-semibold"
-                  : "bg-white/10 text-white"
-              }`}
-            >
-              Deposit (NGN)
-            </button>
-          </div>
-
-          {tab === "overview" ? (
-            <section className="rounded-xl border border-white/10 bg-white/[0.03] p-5 space-y-2">
-              <h1 className="text-lg font-semibold">STECOLD LTD Portal</h1>
-              <p className="text-sm text-white/75">
-                Contact: stecoldltd@gmail.com
-              </p>
-            </section>
-          ) : (
-            <section className="rounded-xl border border-[#B08D57]/40 bg-white/[0.03] p-5 space-y-3">
-              <h2 className="text-base font-semibold text-[#B08D57]">NGN Deposit Instructions</h2>
-              <div className="text-sm space-y-1">
-                <p><span className="text-white/60">Account Name:</span> Queen Oko</p>
-                <p><span className="text-white/60">Account Number:</span> 9850324487</p>
-                <p><span className="text-white/60">Bank:</span> Nombank MFB</p>
-              </div>
-              <button
-                type="button"
-                onClick={copyDeposit}
-                className="px-3 py-1.5 rounded bg-white/10 hover:bg-white/20 text-xs"
-              >
-                {copied ? "Copied 9850324487" : "Copy Account Number"}
-              </button>
-              <p className="text-xs text-white/75 pt-2">
-                Send payment receipt screenshots on Telegram to{" "}
-                <a
-                  href="https://t.me/atalie_sterling"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline text-[#B08D57]"
-                >
-                  @atalie_sterling
-                </a>.
-              </p>
-            </section>
-          )}
-
-          <button
-            type="button"
-            aria-label="Admin access"
-            onClick={() => setAdminOpen((prev) => !prev)}
-            className={`fixed bottom-4 right-4 h-9 w-9 rounded-full flex items-center justify-center border border-white/15 bg-[#14181F] text-xs transition-opacity ${
-              unlocked || adminOpen ? "opacity-90" : "opacity-0 hover:opacity-80 focus:opacity-80"
-            }`}
-          >
-            {unlocked ? "OPEN" : "LOCK"}
-          </button>
-
-          {adminOpen && (
-            <div className="fixed inset-0 bg-black/75 flex items-center justify-center p-4 z-50">
-              <div className="w-full max-w-sm rounded-xl border border-white/15 bg-[#11151C] p-5 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-[#B08D57]">Admin Portal</h3>
-                  <button
-                    type="button"
-                    onClick={() => setAdminOpen(false)}
-                    className="text-xs text-white/60"
-                  >
-                    Close
-                  </button>
-                </div>
-
-                {!unlocked ? (
-                  <form onSubmit={handleUnlock} className="space-y-3">
-                    <div className="flex gap-2">
-                      <input
-                        type={showPin ? "text" : "password"}
-                        value={pinInput}
-                        onChange={(e) => setPinInput(e.target.value)}
-                        placeholder="Enter PIN"
-                        className="flex-1 rounded bg-black/50 border border-white/15 px-3 py-2 text-sm"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowPin((s) => !s)}
-                        className="px-3 py-2 rounded bg-white/10 text-xs"
-                      >
-                        {showPin ? "Hide" : "Show"}
-                      </button>
-                    </div>
-                    {pinError && <p className="text-xs text-red-400">{pinError}</p>}
-                    <button
-                      type="submit"
-                      className="w-full py-2 rounded bg-[#B08D57] text-black font-semibold text-sm"
-                    >
-                      Unlock
-                    </button>
-                  </form>
-                ) : (
-                  <div className="space-y-3 text-xs text-white/80">
-                    <p>Unlocked (auto-locks after 5 minutes). Browser-only mode does not sync clients across devices.</p>
-                    <button
-                      type="button"
-                      onClick={() => setUnlocked(false)}
-                      className="px-3 py-1.5 rounded bg-white/10"
-                    >
-                      Lock Now
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
-      );
+  <script>
+    function showTab(name) {
+      document.getElementById('p-over').style.display = name === 'over' ? 'block' : 'none';
+      document.getElementById('p-dep').style.display = name === 'dep' ? 'block' : 'none';
+      document.getElementById('t-over').classList.toggle('active', name === 'over');
+      document.getElementById('t-dep').classList.toggle('active', name === 'dep');
     }
-
-    ReactDOM.createRoot(document.getElementById("root")).render(<StecoldPortal />);
+    function copyAcc() {
+      navigator.clipboard?.writeText('9850324487').catch(()=>{});
+      document.getElementById('copied').textContent = 'Copied';
+    }
+    function openModal() { document.getElementById('modal').classList.add('show'); }
+    function closeModal() { document.getElementById('modal').classList.remove('show'); }
+    function checkPin() {
+      const v = document.getElementById('pin').value;
+      const m = document.getElementById('msg');
+      if (v === '2905') {
+        m.textContent = 'Unlocked (local browser session).';
+        document.getElementById('lockBtn').classList.add('open');
+      } else {
+        m.textContent = 'Incorrect PIN.';
+      }
+    }
   </script>
 </body>
 </html>
