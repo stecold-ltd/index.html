@@ -6,252 +6,110 @@
   <title>STECOLD.LTD — Client Portal</title>
   <style>
     :root {
-      --bg: #f4f2ec;
-      --card: #ffffff;
-      --ink: #111111;
-      --muted: #666159;
-      --line: #e2dacd;
-      --gold: #b88b3a;
-      --gold-soft: #f7f1e6;
-      --crimson: #a81c1c;
-      --green: #15803d;
-      --red: #dc2626;
+      --bg: #f4f2ec; --card: #ffffff; --ink: #111111; --muted: #666159;
+      --line: #e2dacd; --gold: #b88b3a; --gold-soft: #f7f1e6; --crimson: #a81c1c;
+      --green: #15803d; --red: #dc2626;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 13px;
-    }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 10px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 10px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.03);
-    }
-    .brand-box {
-      border: 1.5px solid var(--ink);
-      border-radius: 8px;
-      padding: 10px;
-      text-align: center;
-      font-weight: 800;
-      letter-spacing: 0.22em;
-      font-size: 16px;
-      background: #0d0d0d;
-      color: #fff;
-      font-variant: small-caps;
-    }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); font-size: 12.5px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 10px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 11px; margin-bottom: 9px; box-shadow: 0 3px 12px rgba(0,0,0,0.03); }
+    .brand-box { border: 1.5px solid var(--ink); border-radius: 8px; padding: 10px; text-align: center; font-weight: 800; letter-spacing: 0.22em; font-size: 16px; background: #0d0d0d; color: #fff; font-variant: small-caps; }
     .brand-box span { color: var(--gold); }
-    .auth-wrap { max-width: 400px; margin: 28px auto; }
+    .auth-wrap { max-width: 400px; margin: 26px auto; }
     .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0; }
-    .tab-btn {
-      padding: 8px;
-      border-radius: 6px;
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-    }
+    .tab-btn { padding: 8px; border-radius: 6px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; font-size: 12px; cursor: pointer; }
     .tab-btn.active { background: var(--ink); color: var(--gold); border-color: var(--ink); }
     .field { margin-bottom: 8px; }
-    .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
-    .field input, .field textarea, .field select {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #d2cbc0;
-      border-radius: 6px;
-      font-size: 13px;
-      background: #fff;
-    }
-    .btn {
-      padding: 8px 12px;
-      border: 0;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-    }
+    .field label { display: block; font-size: 10.5px; color: var(--muted); margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .field input, .field select { width: 100%; padding: 8px 10px; border: 1px solid #d2cbc0; border-radius: 6px; font-size: 13px; background: #fff; }
+    .btn { padding: 7px 11px; border: 0; border-radius: 6px; font-weight: 700; font-size: 11.5px; cursor: pointer; }
     .btn-primary { width: 100%; background: var(--crimson); color: #fff; padding: 10px; }
     .btn-dark { background: var(--ink); color: #fff; }
     .btn-gold { background: var(--gold); color: #fff; }
     .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--line); }
-
-    /* Top Header & Nav */
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: #0d0d0d;
-      color: #fff;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-    }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: #0d0d0d; color: #fff; border-radius: 10px; padding: 9px 12px; margin-bottom: 8px; }
     .topbar-sub { font-size: 11px; color: #c7bfb0; }
-    .nav { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
-    .nav button {
-      padding: 6px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--line);
-      background: #fff;
-      font-weight: 600;
-      font-size: 11.5px;
-      cursor: pointer;
-    }
+    .nav { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+    .nav button { padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); background: #fff; font-weight: 600; font-size: 11.5px; cursor: pointer; }
     .nav button.active { background: var(--ink); color: var(--gold); border-color: var(--ink); }
-
-    /* Metrics Grid */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-bottom: 10px; }
-    .metric-card { padding: 10px; margin-bottom: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 8px; margin-bottom: 9px; }
+    .grid-assets { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 8px; }
     .metric-title { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
-    .metric-val { font-size: 20px; font-weight: 800; margin-top: 3px; display: flex; align-items: baseline; gap: 6px; }
+    .metric-val { font-size: 19px; font-weight: 800; margin-top: 3px; display: flex; align-items: baseline; gap: 6px; }
     .delta { font-size: 11px; font-weight: 700; }
-    .up { color: var(--green); }
-    .down { color: var(--red); }
-    .spark { width: 100%; height: 52px; display: block; margin-top: 5px; }
+    .up { color: var(--green); } .down { color: var(--red); }
+    .spark { width: 100%; height: 48px; display: block; margin-top: 4px; cursor: pointer; background: #fcfbf8; border-radius: 5px; }
     .status-note { font-size: 11px; color: var(--muted); margin-top: 4px; }
     .hidden { display: none !important; }
-
-    /* Compact Table */
-    .dir-controls { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; align-items: center; }
-    .dir-controls input { flex: 1; min-width: 160px; padding: 6px 9px; border: 1px solid #d2cbc0; border-radius: 6px; font-size: 12px; }
-    .table-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; }
-    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-    th, td { padding: 5px 7px; border-bottom: 1px solid #ede7dc; text-align: left; white-space: nowrap; }
-    th { position: sticky; top: 0; background: #141414; color: var(--gold); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; }
-    .pill {
-      display: inline-block;
-      padding: 2px 6px;
-      border-radius: 99px;
-      font-size: 10px;
-      font-weight: 700;
-    }
-    .pill-active { background: #dcfce7; color: #166534; }
-    .pill-pending { background: #fef3c7; color: #92400e; }
+    .pill { display: inline-block; padding: 2px 6px; border-radius: 99px; font-size: 10px; font-weight: 700; }
     .pill-vip { background: #111; color: var(--gold); }
-
-    /* Deposit Box */
-    .method-box {
-      border: 1px solid var(--line);
-      background: var(--gold-soft);
-      border-radius: 8px;
-      padding: 10px;
-      margin: 8px 0;
-      font-size: 12px;
-      line-height: 1.5;
-    }
-
-    /* Complex Live Chat */
-    .chat-shell {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      overflow: hidden;
-      background: #faf9f6;
-    }
-    .chat-header {
-      background: #111;
-      color: #fff;
-      padding: 9px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-    }
-    .dot-online {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      background: #22c55e;
-      border-radius: 50%;
-      margin-right: 5px;
-    }
-    .chat-log {
-      height: 280px;
-      overflow-y: auto;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .msg {
-      max-width: 82%;
-      padding: 7px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      line-height: 1.4;
-    }
-    .msg-client { align-self: flex-end; background: #111; color: #fff; border-bottom-right-radius: 2px; }
-    .msg-admin { align-self: flex-start; background: #fff; color: #111; border: 1px solid var(--line); border-bottom-left-radius: 2px; }
-    .msg-meta { font-size: 9.5px; opacity: 0.72; margin-top: 3px; }
-    .chat-quick {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-      padding: 6px 10px;
-      border-top: 1px solid var(--line);
-      background: #f2efe9;
-    }
-    .chat-quick button {
-      font-size: 10.5px;
-      padding: 3px 8px;
-      border-radius: 99px;
-      border: 1px solid #d5ccbd;
-      background: #fff;
-      cursor: pointer;
-    }
+    .asset-card { border: 1px solid var(--line); border-radius: 8px; padding: 9px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+    .asset-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .asset-sym { font-weight: 800; font-size: 12px; }
+    .asset-min { font-size: 10px; color: var(--muted); background: var(--gold-soft); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--line); white-space: nowrap; }
+    .holdings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 7px; margin-top: 8px; }
+    .holding-box { border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: #faf9f6; }
+    .method-box { border: 1px solid var(--line); background: var(--gold-soft); border-radius: 8px; padding: 10px; margin: 8px 0; font-size: 12px; line-height: 1.5; }
+    .lock-banner { border: 1px solid #d97706; background: #fffbeb; color: #78350f; border-radius: 8px; padding: 10px; margin-bottom: 10px; font-size: 12px; font-weight: 600; }
+    .locked-controls { opacity: 0.48; pointer-events: none; filter: grayscale(0.6); }
+    .suspend-box { max-width: 440px; margin: 48px auto; text-align: center; border: 1.5px solid var(--crimson); }
+    .chat-shell { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #faf9f6; }
+    .chat-header { background: #111; color: #fff; padding: 9px 12px; display: flex; justify-content: space-between; font-size: 12px; }
+    .chat-log { height: 260px; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 7px; }
+    .msg { max-width: 82%; padding: 7px 10px; border-radius: 8px; font-size: 12px; }
+    .msg-client { align-self: flex-end; background: #111; color: #fff; }
+    .msg-admin { align-self: flex-start; background: #fff; border: 1px solid var(--line); }
     .chat-bar { display: flex; gap: 6px; padding: 8px; background: #fff; border-top: 1px solid var(--line); }
     .chat-bar input { flex: 1; padding: 8px 10px; border: 1px solid #d2cbc0; border-radius: 6px; font-size: 12px; }
-
-    /* 3-Second Global Loading Overlay */
-    #loader-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 10, 10, 0.94);
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      color: #fff;
-      gap: 12px;
-    }
-    .loader-brand {
-      font-weight: 800;
-      letter-spacing: 0.28em;
-      font-size: 18px;
-      font-variant: small-caps;
-    }
-    .loader-brand span { color: var(--gold); }
-    .spinner {
-      width: 34px;
-      height: 34px;
-      border: 3px solid rgba(184,139,58,0.25);
-      border-top-color: var(--gold);
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-    }
+    .toolbar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+    .toolbar input, .toolbar select { padding: 6px 9px; border: 1px solid #d2cbc0; border-radius: 6px; font-size: 12px; background: #fff; }
+    .toolbar input { flex: 1; min-width: 170px; }
+    #modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 9500; display: flex; justify-content: center; align-items: center; padding: 12px; }
+    .modal-card { width: 100%; max-width: 580px; background: #fff; border-radius: 12px; padding: 14px; border: 1px solid var(--line); }
+    .big-chart { width: 100%; height: 200px; background: #0d0d0d; border-radius: 8px; }
+    #loader-overlay { position: fixed; inset: 0; background: rgba(10,10,10,0.95); z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fff; gap: 11px; }
+    .spinner { width: 34px; height: 34px; border: 3px solid rgba(184,139,58,0.25); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.75s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .loader-text { font-size: 12px; color: #d6cfc2; letter-spacing: 0.04em; }
   </style>
 </head>
 <body>
-  <!-- 3-Second Loading Overlay -->
   <div id="loader-overlay" class="hidden">
-    <div class="loader-brand">STEC<span>O</span>LD.LTD</div>
+    <div style="font-weight:800; letter-spacing:0.26em; font-size:17px;">STEC<span style="color:#b88b3a;">O</span>LD.LTD</div>
     <div class="spinner"></div>
-    <div id="loader-text" class="loader-text">Synchronizing secure ledger...</div>
+    <div id="loader-text" style="font-size:12px; color:#d6cfc2;">Processing...</div>
+  </div>
+
+  <div id="modal-backdrop" class="hidden">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <div><strong id="modal-title">Asset</strong> <span id="modal-price" style="font-weight:800; margin-left:6px;"></span> <span id="modal-pct" class="delta up"></span></div>
+        <button id="modal-close" class="btn btn-outline" type="button">Close</button>
+      </div>
+      <svg id="modal-svg" class="big-chart" viewBox="0 0 540 200" preserveAspectRatio="none">
+        <line x1="0" y1="50" x2="540" y2="50" stroke="#262626" stroke-dasharray="4 4" />
+        <line x1="0" y1="100" x2="540" y2="100" stroke="#262626" stroke-dasharray="4 4" />
+        <line x1="0" y1="150" x2="540" y2="150" stroke="#262626" stroke-dasharray="4 4" />
+        <polyline id="modal-line" fill="none" stroke="#d4a349" stroke-width="2.6" points="" />
+      </svg>
+      <div class="field" style="margin-top:10px;">
+        <label id="invest-min-label" for="invest-amount">Investment Amount (USD)</label>
+        <input id="invest-amount" type="number" step="0.01" />
+      </div>
+      <button id="confirm-invest-btn" class="btn btn-primary" type="button">Invest Now</button>
+      <div id="invest-err" class="status-note" style="color:#a81c1c;"></div>
+    </div>
   </div>
 
   <div class="wrap">
+    <!-- SUSPENDED VIEW -->
+    <section id="suspended-view" class="card suspend-box hidden">
+      <div class="brand-box" style="margin-bottom:12px;">STEC<span>O</span>LD.LTD</div>
+      <h3 style="margin:0 0 6px; color:#a81c1c;">Account Currently Suspended</h3>
+      <p style="margin:0 0 12px; line-height:1.5;">Account currently suspended. Contact our Telegram username <strong>@atalie_sterling</strong> to review.</p>
+      <button id="susp-logout" class="btn btn-dark" type="button">Back to Sign In</button>
+    </section>
+
     <!-- AUTH VIEW -->
     <section id="auth-view" class="auth-wrap card">
       <div class="brand-box">STEC<span>O</span>LD.LTD</div>
@@ -270,22 +128,19 @@
         </div>
         <div class="field">
           <label for="passcode">Passcode</label>
-          <input id="passcode" type="password" placeholder="Create passcode" required />
+          <input id="passcode" type="password" placeholder="Enter passcode" required />
         </div>
         <button id="auth-submit" class="btn btn-primary" type="submit">Create Account</button>
-        <div id="auth-status" class="status-note"></div>
+        <div id="auth-status" class="status-note" style="color:#a81c1c;"></div>
       </form>
-      <div class="status-note" style="text-align:center; margin-top:10px;">
-        Support: stecoldltd@gmail.com · Telegram: @atalie_sterling
-      </div>
     </section>
 
     <!-- PORTAL VIEW -->
     <section id="portal-view" class="hidden">
       <header class="topbar">
         <div>
-          <div style="font-weight:800; letter-spacing:0.18em; font-variant:small-caps;">STEC<span style="color:#b88b3a;">O</span>LD.LTD</div>
-          <div class="topbar-sub" id="session-meta">Client: — · Synced to Admin</div>
+          <div style="font-weight:800; letter-spacing:0.18em;">STEC<span style="color:#b88b3a;">O</span>LD.LTD</div>
+          <div class="topbar-sub" id="session-meta">Client: —</div>
         </div>
         <div style="display:flex; gap:6px; align-items:center;">
           <span class="pill pill-vip">LIVE FEED</span>
@@ -295,8 +150,8 @@
 
       <nav class="nav">
         <button class="active" data-page="overview" type="button">Overview</button>
+        <button data-page="assets" type="button">Assets (220+)</button>
         <button data-page="portfolio" type="button">Portfolio</button>
-        <button data-page="assets" type="button">Assets</button>
         <button data-page="deposit" type="button">Deposit</button>
         <button data-page="withdraw" type="button">Withdraw</button>
         <button data-page="chat" type="button">Live Chat</button>
@@ -305,104 +160,94 @@
       <!-- OVERVIEW -->
       <div id="page-overview">
         <div class="grid-3">
-          <div class="card metric-card">
+          <div class="card" style="margin:0;">
             <div class="metric-title">Total Balance</div>
-            <div class="metric-val">
-              <span id="live-balance">$0.00</span>
-              <span id="live-pct" class="delta up">+0.0%</span>
-            </div>
+            <div class="metric-val"><span id="live-balance">$0.00</span><span id="live-pct" class="delta up">+0.0%</span></div>
             <div class="status-note">Holder: <strong id="holder-name">—</strong> · Base: <span id="base-balance-mini">$0.00</span></div>
           </div>
-
-          <div class="card metric-card">
-            <div class="metric-title">Bitcoin (BTC/USD)</div>
-            <div class="metric-val">
-              <span id="btc-price">$97,842.16</span>
-              <span id="btc-pct" class="delta up">+0.0%</span>
-            </div>
-            <svg class="spark" viewBox="0 0 300 52" preserveAspectRatio="none">
+          <div class="card" style="margin:0;">
+            <div class="metric-title">Bitcoin (BTC)</div>
+            <div class="metric-val"><span id="btc-price">$97,842.16</span><span id="btc-pct" class="delta up">+0.0%</span></div>
+            <svg class="spark" onclick="openAssetModal('BTC')" viewBox="0 0 300 48" preserveAspectRatio="none">
               <polyline id="btc-line" fill="none" stroke="#a81c1c" stroke-width="2" points="" />
             </svg>
           </div>
-
-          <div class="card metric-card">
-            <div class="metric-title">Tesla (TSLA)</div>
-            <div class="metric-val">
-              <span id="tsla-price">$248.50</span>
-              <span id="tsla-pct" class="delta up">+0.0%</span>
-            </div>
-            <svg class="spark" viewBox="0 0 300 52" preserveAspectRatio="none">
-              <polyline id="tsla-line" fill="none" stroke="#b88b3a" stroke-width="2" points="" />
+          <div class="card" style="margin:0;">
+            <div class="metric-title">TESLA</div>
+            <div class="metric-val"><span id="tesla-price">$412.50</span><span id="tesla-pct" class="delta up">+0.0%</span></div>
+            <svg class="spark" onclick="openAssetModal('TESLA')" viewBox="0 0 300 48" preserveAspectRatio="none">
+              <polyline id="tesla-line" fill="none" stroke="#b88b3a" stroke-width="2" points="" />
             </svg>
           </div>
         </div>
 
-        <div class="card" style="display:flex; gap:6px; flex-wrap:wrap; padding:8px;">
-          <button class="btn btn-gold" onclick="navigateWithLoader('deposit', 'Loading STECOLD.LTD deposit channels...')" type="button">Deposit</button>
-          <button class="btn btn-dark" onclick="navigateWithLoader('withdraw', 'Checking withdrawal schedule...')" type="button">Withdraw</button>
-          <button class="btn btn-dark" onclick="navigateWithLoader('chat', 'Connecting encrypted live desk...')" type="button">Live Chat</button>
-        </div>
-
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
-            <strong style="font-size:12px; letter-spacing:0.05em; text-transform:uppercase;">Global Downline Directory (10,000 Records)</strong>
-            <span id="dir-count" class="status-note" style="margin:0;">Showing 1–100 of 10,000</span>
-          </div>
-          <div class="dir-controls">
-            <input id="dir-search" type="text" placeholder="Search 10,000 investors by name, country, or status..." />
-            <button id="dir-prev" class="btn btn-outline" type="button">Prev</button>
-            <span id="dir-page-label" style="font-size:11px; font-weight:700;">Page 1/100</span>
-            <button id="dir-next" class="btn btn-outline" type="button">Next</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>#</th><th>Investor</th><th>Country</th><th>Allocation</th><th>Yield</th><th>Status</th></tr>
-              </thead>
-              <tbody id="directory-body"></tbody>
-            </table>
+          <strong style="font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em;">Assets Possessed (Wallet Holdings)</strong>
+          <div id="holdings-grid" class="holdings-grid">
+            <div class="status-note">No invested assets yet. Open Assets to invest.</div>
           </div>
         </div>
       </div>
 
-      <!-- PORTFOLIO -->
-      <div id="page-portfolio" class="card hidden">
-        <strong style="font-size:12px; text-transform:uppercase;">Portfolio Allocation</strong>
-        <p class="status-note">BTC 45% · TSLA 30% · ETH 25%</p>
-        <div class="method-box">
-          Base Synced Balance (Admin Ledger): <strong id="base-balance-label">$0.00</strong><br/>
-          Current Fluctuating Value: <strong id="port-live-bal">$0.00</strong>
-        </div>
-      </div>
-
-      <!-- ASSETS -->
+      <!-- ASSETS (220+ LEGIT ASSETS) -->
       <div id="page-assets" class="card hidden">
-        <strong style="font-size:12px; text-transform:uppercase;">Tracked Spot Assets</strong>
-        <div class="grid-3" style="margin-top:8px;">
-          <div class="method-box" style="margin:0;"><strong>Bitcoin (BTC)</strong><div id="asset-btc">$97,842.16</div></div>
-          <div class="method-box" style="margin:0;"><strong>Ethereum (ETH)</strong><div id="asset-eth">$3,315.80</div></div>
-          <div class="method-box" style="margin:0;"><strong>Tesla (TSLA)</strong><div id="asset-tsla">$248.50</div></div>
+        <div class="toolbar">
+          <input id="asset-search" type="text" placeholder="Search 220+ assets (TESLA, BTC, ETH, USDT, NVDA, SPY, EUR/USD...)" />
+          <select id="asset-cat">
+            <option value="ALL">All Categories</option>
+            <option value="CORE">Core (BTC/ETH/USDT/TESLA)</option>
+            <option value="CRYPTO">Crypto</option>
+            <option value="EQUITY">Equities</option>
+            <option value="ETF">ETFs & Metals</option>
+            <option value="FX">Forex</option>
+          </select>
+          <span id="asset-count" class="status-note" style="margin:0;"></span>
+        </div>
+        <div id="assets-grid" class="grid-assets"></div>
+        <div class="toolbar" style="margin-top:10px; justify-content:space-between;">
+          <button id="asset-prev" class="btn btn-outline" type="button">Previous</button>
+          <span id="asset-page" class="status-note" style="margin:0;">Page 1</span>
+          <button id="asset-next" class="btn btn-outline" type="button">Next</button>
+        </div>
+      </div>
+
+      <!-- PORTFOLIO (LOCKED TRADING DESK) -->
+      <div id="page-portfolio" class="card hidden">
+        <div class="lock-banner">
+          Trading Desk Locked: Direct asset swaps and orders are currently locked for compliance review. Contact Telegram <strong>@atalie_sterling</strong>.
+        </div>
+        <div class="grid-3">
+          <div class="card" style="margin:0;">
+            <div class="metric-title">BTC/USD Depth</div>
+            <svg class="spark" style="height:90px;" viewBox="0 0 300 90" preserveAspectRatio="none">
+              <polyline id="port-btc-line" fill="none" stroke="#a81c1c" stroke-width="2" points="" />
+            </svg>
+          </div>
+          <div class="card" style="margin:0;">
+            <div class="metric-title">TESLA Order Chart</div>
+            <svg class="spark" style="height:90px;" viewBox="0 0 300 90" preserveAspectRatio="none">
+              <polyline id="port-tesla-line" fill="none" stroke="#b88b3a" stroke-width="2" points="" />
+            </svg>
+          </div>
+        </div>
+        <div class="locked-controls">
+          <div class="field"><label>Order Side</label><select><option>Buy / Swap</option><option>Sell</option></select></div>
+          <div class="field"><label>Order Amount (USD)</label><input type="number" placeholder="100.00" /></div>
+          <button class="btn btn-dark" type="button">Execute Trade (Locked)</button>
         </div>
       </div>
 
       <!-- DEPOSIT -->
       <div id="page-deposit" class="card hidden">
-        <strong style="font-size:12px; text-transform:uppercase;">Choose Deposit Method</strong>
-        <div class="nav" style="margin-top:8px;">
-          <button class="active" onclick="setDepositMethod('bank', this)" type="button">Bank transfer (NGN)</button>
-          <button onclick="setDepositMethod('crypto', this)" type="button">Crypto wallet (BTC)</button>
-          <button onclick="setDepositMethod('gift', this)" type="button">Gift card payment</button>
+        <strong style="font-size:12px; text-transform:uppercase;">Deposit Channels</strong>
+        <div class="method-box">
+          <strong>Bank transfer [NGN]:</strong> 7071811561 · PalmPay · Queen Oko<br/>
+          <strong>BTC Wallet:</strong> 1FJh1HDSF2HRFYauzPzyxdx1L8Zfss8hKjR<br/>
+          <strong>Gift card:</strong> Send code to Telegram @atalie_sterling
         </div>
-        <div id="deposit-details" class="method-box"></div>
         <form id="deposit-form">
-          <div class="field">
-            <label for="dep-amount">Amount (USD / NGN)</label>
-            <input id="dep-amount" type="text" placeholder="e.g. 500" required />
-          </div>
-          <div class="field">
-            <label for="dep-ref">Sender / Reference / Card Note</label>
-            <input id="dep-ref" type="text" placeholder="Transfer ref, TXID, or card note" required />
-          </div>
+          <div class="field"><label for="dep-amount">Amount</label><input id="dep-amount" type="text" required /></div>
+          <div class="field"><label for="dep-ref">Reference / TXID / Note</label><input id="dep-ref" type="text" required /></div>
           <button class="btn btn-primary" type="submit">Submit Deposit Record</button>
           <div id="dep-status" class="status-note"></div>
         </form>
@@ -410,28 +255,16 @@
 
       <!-- WITHDRAW -->
       <div id="page-withdraw" class="card hidden">
-        <strong style="font-size:12px; text-transform:uppercase;">Withdrawal Notice</strong>
-        <div class="method-box">
-          Withdrawal due date, not made. Please contact the STECOLD.LTD desk at <strong>stecoldltd@gmail.com</strong> or Telegram <strong>@atalie_sterling</strong>.
-        </div>
-        <button class="btn btn-dark" onclick="navigateWithLoader('overview', 'Returning to dashboard...')" type="button">Return to Overview</button>
+        <div class="method-box">Withdrawal due date, not made. Contact Telegram <strong>@atalie_sterling</strong>.</div>
       </div>
 
-      <!-- LIVE CHAT -->
+      <!-- CHAT -->
       <div id="page-chat" class="hidden">
         <div class="chat-shell">
-          <div class="chat-header">
-            <div><span class="dot-online"></span><strong>STECOLD.LTD Support Desk</strong> · Ticket <span id="ticket-id">#SL-0000</span></div>
-            <div style="font-size:10.5px; color:#c7bfb0;">Encrypted · Live Sync</div>
-          </div>
+          <div class="chat-header"><strong>STECOLD.LTD Desk</strong><span>@atalie_sterling</span></div>
           <div id="chat-log" class="chat-log"></div>
-          <div class="chat-quick">
-            <button type="button" onclick="quickMsg('Confirm my deposit status')">Deposit status</button>
-            <button type="button" onclick="quickMsg('Check my withdrawal schedule')">Withdrawal schedule</button>
-            <button type="button" onclick="quickMsg('Request BTC wallet verification')">Wallet verification</button>
-          </div>
           <form id="chat-form" class="chat-bar">
-            <input id="chat-input" type="text" placeholder="Write a message to support desk..." required />
+            <input id="chat-input" type="text" placeholder="Type message..." required />
             <button class="btn btn-gold" type="submit">Send</button>
           </form>
         </div>
@@ -442,7 +275,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, doc, setDoc, getDoc, onSnapshot, collection, addDoc, query, where, orderBy, serverTimestamp
+      getFirestore, doc, setDoc, getDoc, onSnapshot, collection, query, where, getDocs, addDoc, updateDoc, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const FIREBASE_CONFIG = {
@@ -453,337 +286,374 @@
       messagingSenderId: "95431041832",
       appId: "1:95431041832:web:7f28ffba181bb0788c261d"
     };
+    const db = getFirestore(initializeApp(FIREBASE_CONFIG));
 
-    const app = initializeApp(FIREBASE_CONFIG);
-    const db = getFirestore(app);
-
-    // 3-Second Loading Helper
-    function showLoader(message, ms = 3000) {
-      return new Promise((resolve) => {
+    function showLoader(msg, ms = 3000) {
+      return new Promise((res) => {
         const el = document.getElementById("loader-overlay");
-        document.getElementById("loader-text").textContent = message;
+        document.getElementById("loader-text").textContent = msg;
         el.classList.remove("hidden");
-        setTimeout(() => {
-          el.classList.add("hidden");
-          resolve();
-        }, ms);
+        setTimeout(() => { el.classList.add("hidden"); res(); }, ms);
       });
     }
 
+    const CORE = [
+      ["BTC","Bitcoin",97842.16,"CORE"],["ETH","Ethereum",3315.80,"CORE"],["USDT","Tether",1.00,"CORE"],["TESLA","Tesla",412.50,"CORE"]
+    ];
+    const CRYPTO = [
+      ["SOL","Solana",214.3],["BNB","BNB",692.1],["XRP","Ripple",2.18],["ADA","Cardano",0.94],["DOGE","Dogecoin",0.38],
+      ["AVAX","Avalanche",44.2],["LINK","Chainlink",22.4],["DOT","Polkadot",7.85],["LTC","Litecoin",118.4],["TRX","Tron",0.26],
+      ["SUI","Sui",4.12],["NEAR","Near",6.35],["UNI","Uniswap",13.9],["ATOM","Cosmos",8.2],["XLM","Stellar",0.41],
+      ["ARB","Arbitrum",0.98],["OP","Optimism",2.15],["APT","Aptos",11.4],["FIL","Filecoin",6.2],["ICP","Internet Computer",12.1],
+      ["HBAR","Hedera",0.29],["VET","VeChain",0.05],["ALGO","Algorand",0.42],["AAVE","Aave",312.0],["MKR","Maker",1640.0],
+      ["INJ","Injective",27.4],["RNDR","Render",8.9],["TIA","Celestia",6.1],["SEI","Sei",0.54],["FET","Fetch.ai",1.82],
+      ["POL","Polygon",0.56],["TON","Toncoin",5.9],["SHIB","Shiba Inu",0.000026],["PEPE","Pepe",0.000021],["BONK","Bonk",0.000038],
+      ["ENA","Ethena",1.08],["ONDO","Ondo",1.62],["STX","Stacks",2.14],["IMX","Immutable",1.68],["SAND","The Sandbox",0.62],
+      ["MANA","Decentraland",0.58],["AXS","Axie Infinity",7.4],["CRV","Curve",0.96],["LDO","Lido DAO",1.92],["GRT","The Graph",0.27],
+      ["THETA","Theta",2.45],["EOS","EOS",0.95],["FLOW","Flow",0.88],["KAVA","Kava",0.52],["NEO","Neo",15.8],
+      ["QTUM","Qtum",3.7],["ZEC","Zcash",54.0],["DASH","Dash",42.5],["ETC","Ethereum Classic",31.2],["BCH","Bitcoin Cash",488.0],
+      ["XMR","Monero",196.0],["KAS","Kaspa",0.16],["PYTH","Pyth",0.46],["JUP","Jupiter",0.92],["WIF","dogwifhat",2.48]
+    ].map(([s,n,p]) => [s,n,p,"CRYPTO"]);
+    const EQUITY = [
+      ["NVDA","NVIDIA",138.6],["AAPL","Apple",248.1],["MSFT","Microsoft",434.2],["AMZN","Amazon",224.8],["GOOGL","Alphabet",191.5],
+      ["META","Meta",594.0],["COIN","Coinbase",268.4],["MSTR","MicroStrategy",362.1],["NFLX","Netflix",910.0],["AMD","AMD",128.4],
+      ["INTC","Intel",21.3],["PLTR","Palantir",72.6],["UBER","Uber",61.4],["ABNB","Airbnb",136.2],["CRM","Salesforce",338.0],
+      ["ORCL","Oracle",168.5],["ADBE","Adobe",448.0],["PYPL","PayPal",88.4],["SQ","Block",92.1],["SHOP","Shopify",112.4],
+      ["BA","Boeing",178.0],["DIS","Disney",112.6],["KO","Coca-Cola",62.8],["PEP","PepsiCo",156.4],["WMT","Walmart",92.8],
+      ["COST","Costco",918.0],["HD","Home Depot",406.0],["MCD","McDonald's",291.0],["JPM","JPMorgan",241.0],["BAC","Bank of America",46.2],
+      ["GS","Goldman Sachs",578.0],["V","Visa",316.0],["MA","Mastercard",528.0],["XOM","ExxonMobil",108.4],["CVX","Chevron",148.2],
+      ["PFE","Pfizer",25.8],["JNJ","Johnson & Johnson",146.5],["UNH","UnitedHealth",506.0],["LLY","Eli Lilly",784.0],["NKE","Nike",76.4],
+      ["SONY","Sony",21.4],["TM","Toyota",182.0],["ASML","ASML",694.0],["TSM","TSMC",201.0],["BABA","Alibaba",86.5],
+      ["ARM","Arm Holdings",134.0],["SMCI","Super Micro",34.5],["MRVL","Marvell",114.0],["AVGO","Broadcom",228.0],["DELL","Dell",118.0]
+    ].map(([s,n,p]) => [s,n,p,"EQUITY"]);
+    const ETF = [
+      ["SPY","S&P 500 ETF",598.4],["QQQ","Nasdaq 100 ETF",518.2],["DIA","Dow ETF",429.0],["IWM","Russell 2000 ETF",224.5],
+      ["GLD","SPDR Gold",244.8],["SLV","iShares Silver",27.9],["GOLD","Spot Gold",2648.0],["OIL","WTI Crude",70.2],
+      ["VTI","Total Stock ETF",296.0],["VOO","Vanguard S&P",551.0],["ARKK","ARK Innovation",58.2],["XLE","Energy ETF",89.4],
+      ["XLF","Financials ETF",48.6],["XLK","Tech ETF",234.0],["XLV","Healthcare ETF",139.5],["TLT","20Y Treasury",89.1],
+      ["HYG","High Yield Bond",79.4],["EEM","Emerging Markets",42.8],["FXI","China Large Cap",30.6],["EWJ","Japan ETF",69.2],
+      ["EWG","Germany ETF",32.4],["EWU","UK ETF",35.1],["INDA","India ETF",53.8],["BRAZ","Brazil ETF",24.6],
+      ["GDX","Gold Miners",36.8],["COPX","Copper Miners",42.1],["USO","US Oil Fund",74.5],["UNG","Natural Gas",14.2],
+      ["DBA","Agriculture ETF",26.4],["PALL","Palladium",942.0]
+    ].map(([s,n,p]) => [s,n,p,"ETF"]);
+    const FX = [
+      ["EUR/USD","Euro / USD",1.04],["GBP/USD","Pound / USD",1.25],["USD/JPY","USD / Yen",156.8],["USD/CHF","USD / Franc",0.90],
+      ["AUD/USD","Aussie / USD",0.62],["USD/CAD","USD / CAD",1.44],["NZD/USD","Kiwi / USD",0.56],["USD/NGN","USD / Naira",1650.0],
+      ["EUR/GBP","Euro / Pound",0.83],["EUR/JPY","Euro / Yen",163.2],["GBP/JPY","Pound / Yen",196.4],["AUD/JPY","Aussie / Yen",97.6],
+      ["EUR/CHF","Euro / Franc",0.94],["USD/AED","USD / Dirham",3.67],["USD/SAR","USD / Riyal",3.75],["USD/ZAR","USD / Rand",18.2],
+      ["USD/KES","USD / Shilling",129.0],["USD/GHS","USD / Cedi",14.8],["USD/SGD","USD / SGD",1.36],["USD/HKD","USD / HKD",7.78],
+      ["USD/MXN","USD / Peso",20.2],["USD/BRL","USD / Real",6.08],["USD/TRY","USD / Lira",35.1],["USD/INR","USD / Rupee",85.4],
+      ["USD/CNY","USD / Yuan",7.30],["EUR/CAD","Euro / CAD",1.50],["GBP/AUD","Pound / Aussie",2.01],["CHF/JPY","Franc / Yen",174.2],
+      ["CAD/JPY","CAD / Yen",108.9],["EUR/AUD","Euro / Aussie",1.67]
+    ].map(([s,n,p]) => [s,n,p,"FX"]);
+
+    const SEED_ASSETS = [...CORE, ...CRYPTO, ...EQUITY, ...ETF, ...FX];
+    const assets = SEED_ASSETS.map(([sym, name, price, cat]) => {
+      const series = Array.from({ length: 26 }, (_, i) => price * (1 + Math.sin(i * 0.48) * 0.012 + (Math.random() - 0.5) * 0.006));
+      return { sym, name, price, cat, pct: Number(((Math.random() - 0.45) * 2.4).toFixed(2)), minInvest: sym === "TESLA" ? 400 : 15, series };
+    });
+    const assetMap = Object.fromEntries(assets.map((a) => [a.sym, a]));
+
     const state = {
-      mode: "signup",
-      user: null,
-      userDocId: null,
-      baseBalance: 0,
-      liveBalance: 0,
-      balancePct: 0,
-      btcPrice: 97842.16,
-      tslaPrice: 248.50,
-      ethPrice: 3315.80,
-      btcSeries: [97420, 97510, 97480, 97690, 97640, 97780, 97710, 97890, 97810, 97842.16],
-      tslaSeries: [246.2, 246.8, 246.5, 247.4, 247.1, 247.9, 248.2, 247.8, 248.7, 248.5],
-      unsubUser: null,
-      unsubChat: null,
-      dirPage: 1,
-      dirPageSize: 100
+      mode: "signup", user: null, uid: null, baseBalance: 0, balancePct: 0,
+      holdings: {}, unsubUser: null, unsubChat: null, modalSym: null, assetPage: 1, pageSize: 24
     };
 
     const fmtUSD = (n) => "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const fmtPct = (n) => `${n >= 0 ? "+" : ""}${n.toFixed(1)}%`;
+    const fmtPct = (n) => `${n >= 0 ? "+" : ""}${n.toFixed(2)}%`;
 
-    function setDelta(el, pct) {
-      el.textContent = fmtPct(pct);
-      el.classList.toggle("up", pct >= 0);
-      el.classList.toggle("down", pct < 0);
+    function polylinePts(series, w, h, pad = 6) {
+      const min = Math.min(...series), max = Math.max(...series), span = max - min || 1;
+      return series.map((v, i) => `${((i / (series.length - 1)) * w).toFixed(1)},${(h - pad - ((v - min) / span) * (h - pad * 2)).toFixed(1)}`).join(" ");
     }
 
-    function drawSpark(id, series) {
-      const min = Math.min(...series);
-      const max = Math.max(...series);
-      const span = max - min || 1;
-      const pts = series.map((v, i) => `${((i / (series.length - 1)) * 300).toFixed(1)},${(46 - ((v - min) / span) * 38).toFixed(1)}`).join(" ");
-      document.getElementById(id).setAttribute("points", pts);
-    }
-
-    function renderBalances() {
-      document.getElementById("live-balance").textContent = fmtUSD(state.liveBalance);
+    function renderOverview() {
+      const liveBal = state.baseBalance * (1 + state.balancePct / 100);
+      document.getElementById("live-balance").textContent = fmtUSD(liveBal);
       document.getElementById("base-balance-mini").textContent = fmtUSD(state.baseBalance);
-      document.getElementById("base-balance-label").textContent = fmtUSD(state.baseBalance);
-      document.getElementById("port-live-bal").textContent = fmtUSD(state.liveBalance);
-      setDelta(document.getElementById("live-pct"), state.balancePct);
+      const pctEl = document.getElementById("live-pct");
+      pctEl.textContent = `${state.balancePct >= 0 ? "+" : ""}${state.balancePct.toFixed(1)}%`;
+      pctEl.className = `delta ${state.balancePct >= 0 ? "up" : "down"}`;
+
+      const btc = assetMap.BTC, tesla = assetMap.TESLA;
+      document.getElementById("btc-price").textContent = fmtUSD(btc.price);
+      document.getElementById("btc-pct").textContent = fmtPct(btc.pct);
+      document.getElementById("btc-pct").className = `delta ${btc.pct >= 0 ? "up" : "down"}`;
+      document.getElementById("btc-line").setAttribute("points", polylinePts(btc.series, 300, 48));
+      document.getElementById("port-btc-line").setAttribute("points", polylinePts(btc.series, 300, 90));
+
+      document.getElementById("tesla-price").textContent = fmtUSD(tesla.price);
+      document.getElementById("tesla-pct").textContent = fmtPct(tesla.pct);
+      document.getElementById("tesla-pct").className = `delta ${tesla.pct >= 0 ? "up" : "down"}`;
+      document.getElementById("tesla-line").setAttribute("points", polylinePts(tesla.series, 300, 48));
+      document.getElementById("port-tesla-line").setAttribute("points", polylinePts(tesla.series, 300, 90));
+
+      const entries = Object.entries(state.holdings || {}).filter(([, amt]) => Number(amt) > 0);
+      const grid = document.getElementById("holdings-grid");
+      if (!entries.length) {
+        grid.innerHTML = `<div class="status-note">No invested assets yet. Open Assets (220+) to invest.</div>`;
+      } else {
+        grid.innerHTML = entries.map(([sym, amt]) => {
+          const a = assetMap[sym] || { name: sym, pct: 0 };
+          const val = Number(amt) * (1 + state.balancePct / 100);
+          return `<div class="holding-box">
+            <div style="display:flex; justify-content:space-between;"><strong>${sym}</strong><span class="delta ${a.pct >= 0 ? "up" : "down"}">${fmtPct(a.pct)}</span></div>
+            <div style="font-size:15px; font-weight:800; margin-top:4px;">${fmtUSD(val)}</div>
+            <div class="status-note">${a.name} · Base ${fmtUSD(amt)}</div>
+          </div>`;
+        }).join("");
+      }
     }
 
-    function renderMarket() {
-      document.getElementById("btc-price").textContent = fmtUSD(state.btcPrice);
-      document.getElementById("tsla-price").textContent = fmtUSD(state.tslaPrice);
-      document.getElementById("asset-btc").textContent = fmtUSD(state.btcPrice);
-      document.getElementById("asset-eth").textContent = fmtUSD(state.ethPrice);
-      document.getElementById("asset-tsla").textContent = fmtUSD(state.tslaPrice);
-      drawSpark("btc-line", state.btcSeries);
-      drawSpark("tsla-line", state.tslaSeries);
+    function filteredAssets() {
+      const q = document.getElementById("asset-search").value.trim().toLowerCase();
+      const cat = document.getElementById("asset-cat").value;
+      return assets.filter((a) => {
+        const catOk = cat === "ALL" || a.cat === cat;
+        const qOk = !q || a.sym.toLowerCase().includes(q) || a.name.toLowerCase().includes(q) || a.cat.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
     }
+
+    function renderAssetsGrid() {
+      const list = filteredAssets();
+      const pages = Math.max(1, Math.ceil(list.length / state.pageSize));
+      if (state.assetPage > pages) state.assetPage = pages;
+      const start = (state.assetPage - 1) * state.pageSize;
+      const slice = list.slice(start, start + state.pageSize);
+
+      document.getElementById("asset-count").textContent = `${list.length} assets available (TESLA min $400, others $15)`;
+      document.getElementById("asset-page").textContent = `Page ${state.assetPage} of ${pages}`;
+      document.getElementById("assets-grid").innerHTML = slice.map((a) => `
+        <div class="asset-card">
+          <div>
+            <div class="asset-top">
+              <span class="asset-sym">${a.sym} <span style="font-weight:500; color:#666;">${a.name}</span></span>
+              <span class="asset-min">Min $${a.minInvest}</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:4px;">
+              <strong>${fmtUSD(a.price)}</strong>
+              <span class="delta ${a.pct >= 0 ? "up" : "down"}">${fmtPct(a.pct)}</span>
+            </div>
+            <svg class="spark" onclick="openAssetModal('${a.sym}')" viewBox="0 0 220 48" preserveAspectRatio="none">
+              <polyline fill="none" stroke="${a.pct >= 0 ? "#15803d" : "#a81c1c"}" stroke-width="2" points="${polylinePts(a.series, 220, 48)}" />
+            </svg>
+          </div>
+          <button class="btn btn-dark" onclick="openAssetModal('${a.sym}')" type="button">Invest ${a.sym}</button>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("asset-search").addEventListener("input", () => { state.assetPage = 1; renderAssetsGrid(); });
+    document.getElementById("asset-cat").addEventListener("change", () => { state.assetPage = 1; renderAssetsGrid(); });
+    document.getElementById("asset-prev").onclick = () => { if (state.assetPage > 1) { state.assetPage--; renderAssetsGrid(); } };
+    document.getElementById("asset-next").onclick = () => {
+      const pages = Math.max(1, Math.ceil(filteredAssets().length / state.pageSize));
+      if (state.assetPage < pages) { state.assetPage++; renderAssetsGrid(); }
+    };
 
     setInterval(() => {
-      const bPct = (Math.random() - 0.5) * 0.4;
-      state.btcPrice = Math.max(50000, state.btcPrice * (1 + bPct / 100));
-      state.btcSeries.shift(); state.btcSeries.push(state.btcPrice);
-      setDelta(document.getElementById("btc-pct"), bPct);
-
-      const tPct = (Math.random() - 0.5) * 0.5;
-      state.tslaPrice = Math.max(100, state.tslaPrice * (1 + tPct / 100));
-      state.tslaSeries.shift(); state.tslaSeries.push(state.tslaPrice);
-      setDelta(document.getElementById("tsla-pct"), tPct);
-
-      state.ethPrice = Math.max(1000, state.ethPrice * (1 + ((Math.random() - 0.5) * 0.35) / 100));
-
+      assets.forEach((a) => {
+        const drift = (Math.random() - 0.5) * (a.sym === "USDT" ? 0.02 : 0.25);
+        a.price = a.sym === "USDT" ? Math.max(0.99, Math.min(1.01, a.price * (1 + drift / 100))) : Math.max(0.000001, a.price * (1 + drift / 100));
+        a.pct = Number(Math.max(-9.5, Math.min(9.5, a.pct + (Math.random() - 0.5) * 0.08)).toFixed(2));
+        a.series.shift();
+        a.series.push(a.price);
+      });
       if (state.user) {
-        const wave = Math.sin(Date.now() / 4200) * 0.22 + (Math.random() - 0.5) * 0.14;
-        state.balancePct = Number(wave.toFixed(1));
-        state.liveBalance = state.baseBalance * (1 + state.balancePct / 100);
-        renderBalances();
+        const target = Math.sin(Date.now() / 22000) * 0.2 + (Math.random() - 0.5) * 0.06;
+        state.balancePct = Number((state.balancePct * 0.85 + target * 0.15).toFixed(1));
       }
-      renderMarket();
-    }, 2200);
+      renderOverview();
+      if (!document.getElementById("page-assets").classList.contains("hidden")) renderAssetsGrid();
+      if (state.modalSym) updateModalChart();
+    }, 6000);
 
-    // Generate 10,000 Downline Investor Records deterministically
-    const FIRST = ["Amina","Tariq","Tunde","Chinedu","Zara","Chloe","Sophia","Kwame","Ngozi","Darius","Kofi","Mateo","Fatima","Nadia","Elena","Leo","Sadiq","Ibrahim","Hanna","Lucas","Maya","Amir","Victor","Grace","Daniel","Samuel","Klara","Noah","Omar","Rania","Tessa","Caleb","David","Mina","Kenji","Priya","Arjun","Lina","Yusuf","Femi"];
-    const LAST = ["Alvarez","Cole","Nwosu","Bennett","Diaz","Silva","Mensah","Eze","Chen","Patel","Ward","Bello","Adeyemi","Sanni","Grant","Okafor","Bakr","Keller","Osei","Ramos","Haddad","Brooks","Kalu","Umeh","Ike","Sato","Nair","Costa","Farah","Jide","Tosin","Madu","Adebayo","Benson","Clark","Foster","Hayes","Lopez","Morris","Reed"];
-    const COUNTRIES = ["Nigeria","Germany","UK","USA","Canada","Ghana","UAE","South Africa","Kenya","France","Singapore","Netherlands"];
-    const STATUSES = ["Active","Active","Active","VIP","Pending"];
-
-    const allInvestors = new Array(10000);
-    for (let i = 0; i < 10000; i++) {
-      const fn = FIRST[i % FIRST.length];
-      const ln = LAST[Math.floor(i / FIRST.length) % LAST.length];
-      const c = COUNTRIES[(i * 7) % COUNTRIES.length];
-      const amt = 1250 + ((i * 379) % 94500);
-      const yld = ((i * 13) % 42) / 10 + 0.8;
-      const st = STATUSES[(i * 3) % STATUSES.length];
-      allInvestors[i] = { id: i + 1, name: `${fn} ${ln}`, country: c, amount: amt, yield: `+${yld.toFixed(1)}%`, status: st };
-    }
-    let filteredInvestors = allInvestors;
-
-    function renderDirectory() {
-      const total = filteredInvestors.length;
-      const pages = Math.max(1, Math.ceil(total / state.dirPageSize));
-      if (state.dirPage > pages) state.dirPage = pages;
-      const start = (state.dirPage - 1) * state.dirPageSize;
-      const slice = filteredInvestors.slice(start, start + state.dirPageSize);
-
-      document.getElementById("directory-body").innerHTML = slice.map((r) => {
-        const cls = r.status === "VIP" ? "pill-vip" : (r.status === "Active" ? "pill-active" : "pill-pending");
-        return `<tr><td>${r.id}</td><td>${r.name}</td><td>${r.country}</td><td>${fmtUSD(r.amount)}</td><td class="up">${r.yield}</td><td><span class="pill ${cls}">${r.status}</span></td></tr>`;
-      }).join("");
-      document.getElementById("dir-count").textContent = `Showing ${total ? start + 1 : 0}–${Math.min(start + state.dirPageSize, total)} of ${total.toLocaleString()}`;
-      document.getElementById("dir-page-label").textContent = `Page ${state.dirPage}/${pages}`;
+    function updateModalChart() {
+      const a = assetMap[state.modalSym];
+      if (!a) return;
+      document.getElementById("modal-title").textContent = `${a.name} (${a.sym})`;
+      document.getElementById("modal-price").textContent = fmtUSD(a.price);
+      const pctEl = document.getElementById("modal-pct");
+      pctEl.textContent = fmtPct(a.pct);
+      pctEl.className = `delta ${a.pct >= 0 ? "up" : "down"}`;
+      document.getElementById("modal-line").setAttribute("points", polylinePts(a.series, 540, 200, 14));
     }
 
-    document.getElementById("dir-search").addEventListener("input", (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      filteredInvestors = q
-        ? allInvestors.filter((r) => r.name.toLowerCase().includes(q) || r.country.toLowerCase().includes(q) || r.status.toLowerCase().includes(q))
-        : allInvestors;
-      state.dirPage = 1;
-      renderDirectory();
-    });
-    document.getElementById("dir-prev").onclick = () => { if (state.dirPage > 1) { state.dirPage--; renderDirectory(); } };
-    document.getElementById("dir-next").onclick = () => {
-      const pages = Math.max(1, Math.ceil(filteredInvestors.length / state.dirPageSize));
-      if (state.dirPage < pages) { state.dirPage++; renderDirectory(); }
+    window.openAssetModal = (sym) => {
+      const a = assetMap[sym];
+      state.modalSym = sym;
+      document.getElementById("invest-min-label").textContent = `Investment Amount (USD) — Minimum $${a.minInvest}`;
+      document.getElementById("invest-amount").value = a.minInvest;
+      document.getElementById("invest-err").textContent = "";
+      updateModalChart();
+      document.getElementById("modal-backdrop").classList.remove("hidden");
+    };
+    document.getElementById("modal-close").onclick = () => { state.modalSym = null; document.getElementById("modal-backdrop").classList.add("hidden"); };
+
+    document.getElementById("confirm-invest-btn").onclick = async () => {
+      const a = assetMap[state.modalSym];
+      const amt = Number(document.getElementById("invest-amount").value);
+      if (!amt || amt < a.minInvest) {
+        document.getElementById("invest-err").textContent = `Minimum investment for ${a.sym} is $${a.minInvest}.`;
+        return;
+      }
+      document.getElementById("modal-backdrop").classList.add("hidden");
+      state.modalSym = null;
+
+      await showLoader(`Allocating $${amt.toFixed(2)} into ${a.sym}...`, 3000);
+      const nextHoldings = { ...state.holdings, [a.sym]: Number(state.holdings[a.sym] || 0) + amt };
+      const nextBase = Number(state.baseBalance || 0) + amt;
+
+      await updateDoc(doc(db, "users", state.uid), { holdings: nextHoldings, balance: nextBase });
+      await addDoc(collection(db, "investments"), { uid: state.uid, email: state.user.email, username: state.user.username, asset: a.sym, amount: amt, ts: Date.now() });
+      await addDoc(collection(db, "notifications"), {
+        type: "investment", title: "New Asset Investment",
+        detail: `${state.user.username} invested $${amt.toFixed(2)} in ${a.sym}.`, email: state.user.email, read: false, ts: Date.now()
+      });
+
+      state.holdings = nextHoldings;
+      state.baseBalance = nextBase;
+      switchTab("overview");
+      renderOverview();
     };
 
-    // Auth Logic
+    const normEmail = (e) => e.trim().toLowerCase();
+    const docIdFromEmail = (e) => normEmail(e).replace(/[^a-z0-9]/g, "_");
+
     const tabSignup = document.getElementById("tab-signup");
     const tabSignin = document.getElementById("tab-signin");
-    const usernameField = document.getElementById("username-field");
-    const authSubmit = document.getElementById("auth-submit");
+    tabSignup.onclick = () => { state.mode = "signup"; tabSignup.classList.add("active"); tabSignin.classList.remove("active"); document.getElementById("username-field").classList.remove("hidden"); document.getElementById("username").required = true; document.getElementById("auth-submit").textContent = "Create Account"; };
+    tabSignin.onclick = () => { state.mode = "signin"; tabSignin.classList.add("active"); tabSignup.classList.remove("active"); document.getElementById("username-field").classList.add("hidden"); document.getElementById("username").required = false; document.getElementById("auth-submit").textContent = "Sign In"; };
 
-    tabSignup.onclick = () => {
-      state.mode = "signup";
-      tabSignup.classList.add("active"); tabSignin.classList.remove("active");
-      usernameField.classList.remove("hidden");
-      document.getElementById("username").required = true;
-      authSubmit.textContent = "Create Account";
-    };
-    tabSignin.onclick = () => {
-      state.mode = "signin";
-      tabSignin.classList.add("active"); tabSignup.classList.remove("active");
-      usernameField.classList.add("hidden");
-      document.getElementById("username").required = false;
-      authSubmit.textContent = "Sign In";
-    };
+    async function findUserDoc(email) {
+      const clean = normEmail(email);
+      const direct = await getDoc(doc(db, "users", docIdFromEmail(clean)));
+      if (direct.exists()) return { id: direct.id, data: direct.data() };
+      const snap = await getDocs(query(collection(db, "users"), where("email", "==", clean)));
+      if (!snap.empty) return { id: snap.docs[0].id, data: snap.docs[0].data() };
+      return null;
+    }
 
-    const docIdFromEmail = (email) => email.trim().toLowerCase().replace(/[^a-z0-9]/g, "_");
-
-    async function pushNotification(type, title, detail, email) {
-      await addDoc(collection(db, "notifications"), {
-        type,
-        title,
-        detail,
-        email,
-        read: false,
-        createdAt: serverTimestamp(),
-        ts: Date.now()
-      });
+    function showSuspended() {
+      if (state.unsubUser) state.unsubUser();
+      document.getElementById("portal-view").classList.add("hidden");
+      document.getElementById("auth-view").classList.add("hidden");
+      document.getElementById("suspended-view").classList.remove("hidden");
     }
 
     function attachListeners(uid) {
       if (state.unsubUser) state.unsubUser();
       if (state.unsubChat) state.unsubChat();
-
       state.unsubUser = onSnapshot(doc(db, "users", uid), (snap) => {
-        if (snap.exists()) {
-          const data = snap.data();
-          state.baseBalance = Number(data.balance || 0);
-          state.liveBalance = state.baseBalance * (1 + state.balancePct / 100);
-          renderBalances();
-        }
+        if (!snap.exists()) return;
+        const d = snap.data();
+        if (d.suspended) { showSuspended(); return; }
+        state.user = d;
+        state.baseBalance = Number(d.balance || 0);
+        state.holdings = d.holdings || {};
+        renderOverview();
       });
-
-      const chatQ = query(collection(db, "chats"), where("userId", "==", uid));
-      state.unsubChat = onSnapshot(chatQ, (snap) => {
+      state.unsubChat = onSnapshot(query(collection(db, "chats"), where("userId", "==", uid)), (snap) => {
+        const msgs = snap.docs.map((x) => x.data()).sort((a, b) => (a.ts || 0) - (b.ts || 0));
         const log = document.getElementById("chat-log");
-        const msgs = snap.docs.map((d) => d.data()).sort((a, b) => (a.ts || 0) - (b.ts || 0));
-        if (!msgs.length) {
-          log.innerHTML = `<div class="msg msg-admin">Welcome to the STECOLD.LTD encrypted desk. How can we assist your account today?<div class="msg-meta">Support Desk · Online</div></div>`;
-          return;
-        }
-        log.innerHTML = msgs.map((m) => {
-          const t = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
-          const cls = m.sender === "admin" ? "msg-admin" : "msg-client";
-          const who = m.sender === "admin" ? "Support Desk" : (state.user?.username || "You");
-          return `<div class="msg ${cls}">${m.text}<div class="msg-meta">${who} · ${t}</div></div>`;
-        }).join("");
+        log.innerHTML = msgs.map((m) => `<div class="msg ${m.sender === "admin" ? "msg-admin" : "msg-client"}">${m.text}</div>`).join("");
         log.scrollTop = log.scrollHeight;
       });
     }
 
-    function openPortal(profile, uid) {
-      state.user = profile;
-      state.userDocId = uid;
+    function openPortal(uid, data) {
+      if (data.suspended) { showSuspended(); return; }
+      state.uid = uid; state.user = data;
+      state.baseBalance = Number(data.balance || 0);
+      state.holdings = data.holdings || {};
       document.getElementById("auth-view").classList.add("hidden");
+      document.getElementById("suspended-view").classList.add("hidden");
       document.getElementById("portal-view").classList.remove("hidden");
-      document.getElementById("holder-name").textContent = profile.username || profile.email;
-      document.getElementById("session-meta").textContent = `Client: ${profile.username || profile.email} · ${profile.email}`;
-      document.getElementById("ticket-id").textContent = `#SL-${uid.slice(-4).toUpperCase()}`;
+      document.getElementById("holder-name").textContent = data.username || data.email;
+      document.getElementById("session-meta").textContent = `Client: ${data.username || data.email} · ${data.email}`;
       attachListeners(uid);
-      renderDirectory();
+      renderOverview();
     }
 
     document.getElementById("auth-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const statusEl = document.getElementById("auth-status");
-      const email = document.getElementById("email").value.trim().toLowerCase();
-      const passcode = document.getElementById("passcode").value;
-      const username = document.getElementById("username").value.trim();
-      const uid = docIdFromEmail(email);
-
       statusEl.textContent = "";
-      await showLoader(state.mode === "signup" ? "Creating account & alerting Admin..." : "Verifying credentials...", 3000);
+      const email = normEmail(document.getElementById("email").value);
+      const passcode = document.getElementById("passcode").value.trim();
+      const username = document.getElementById("username").value.trim();
 
+      await showLoader(state.mode === "signup" ? "Registering account..." : "Verifying account...", 3000);
       try {
+        const existing = await findUserDoc(email);
         if (state.mode === "signup") {
-          const profile = { username, email, passcode, balance: 0, status: "Active", createdAt: serverTimestamp(), ts: Date.now() };
-          await setDoc(doc(db, "users", uid), profile, { merge: true });
-          await pushNotification("signup", "New Client Sign Up", `${username} (${email}) created a portal account.`, email);
-          openPortal(profile, uid);
+          if (existing) { statusEl.textContent = "Account already registered. Switch to Sign In."; return; }
+          const uid = docIdFromEmail(email);
+          const profile = { username, email, passcode, balance: 0, holdings: {}, suspended: false, createdAt: serverTimestamp(), ts: Date.now() };
+          await setDoc(doc(db, "users", uid), profile);
+          await addDoc(collection(db, "notifications"), { type: "signup", title: "New Client Sign Up", detail: `${username} (${email}) registered.`, email, read: false, ts: Date.now() });
+          openPortal(uid, profile);
         } else {
-          const snap = await getDoc(doc(db, "users", uid));
-          if (!snap.exists() || snap.data().passcode !== passcode) {
+          if (!existing || String(existing.data.passcode ?? "").trim() !== passcode) {
             statusEl.textContent = "Invalid email or passcode.";
             return;
           }
-          openPortal(snap.data(), uid);
+          openPortal(existing.id, existing.data);
         }
       } catch (err) {
-        statusEl.textContent = "Firebase error: " + err.message;
+        statusEl.textContent = "Connection error: " + err.message;
       }
     });
 
-    document.getElementById("signout-btn").onclick = async () => {
-      await showLoader("Signing out securely...", 3000);
-      if (state.unsubUser) state.unsubUser();
-      if (state.unsubChat) state.unsubChat();
-      state.user = null;
-      document.getElementById("portal-view").classList.add("hidden");
-      document.getElementById("auth-view").classList.remove("hidden");
-    };
-
-    // Navigation with 3-second loader
-    window.navigateWithLoader = async (page, msg = "Loading module...") => {
-      await showLoader(msg, 3000);
+    function switchTab(page) {
       document.querySelectorAll("nav.nav button").forEach((b) => b.classList.toggle("active", b.dataset.page === page));
-      ["overview", "portfolio", "assets", "deposit", "withdraw", "chat"].forEach((p) => {
+      ["overview", "assets", "portfolio", "deposit", "withdraw", "chat"].forEach((p) => {
         document.getElementById("page-" + p).classList.toggle("hidden", p !== page);
       });
-    };
+      if (page === "assets") renderAssetsGrid();
+    }
 
     document.querySelectorAll("nav.nav button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const labels = {
-          overview: "Loading live overview...",
-          portfolio: "Loading portfolio allocation...",
-          assets: "Loading spot asset feeds...",
-          deposit: "Loading deposit channels...",
-          withdraw: "Checking withdrawal schedule...",
-          chat: "Connecting encrypted live chat..."
-        };
-        navigateWithLoader(btn.dataset.page, labels[btn.dataset.page] || "Loading...");
+      btn.addEventListener("click", async () => {
+        await showLoader(`Opening ${btn.dataset.page}...`, 3000);
+        switchTab(btn.dataset.page);
       });
     });
-
-    // Deposit
-    window.setDepositMethod = (method, btn) => {
-      btn.parentElement.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      const box = document.getElementById("deposit-details");
-      if (method === "bank") box.innerHTML = "<strong>Bank transfer [NGN]</strong><br/>Account: 7071811561 · PalmPay · Queen Oko";
-      else if (method === "crypto") box.innerHTML = "<strong>BTC Wallet</strong><br/>1FJh1HDSF2HRFYauzPzyxdx1L8Zfss8hKjR";
-      else box.innerHTML = "<strong>Gift card payment</strong><br/>Send code to Telegram @atalie_sterling";
-    };
-    setDepositMethod("bank", document.querySelector("#page-deposit .nav button"));
 
     document.getElementById("deposit-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      await showLoader("Submitting deposit record to Admin...", 3000);
+      await showLoader("Submitting deposit request...", 3000);
       const amount = document.getElementById("dep-amount").value.trim();
       const ref = document.getElementById("dep-ref").value.trim();
-      await addDoc(collection(db, "deposits"), {
-        userId: state.userDocId,
-        email: state.user.email,
-        username: state.user.username,
-        amount,
-        ref,
-        status: "Pending",
-        ts: Date.now()
-      });
-      await pushNotification("deposit", "New Deposit Request", `${state.user.username} submitted ${amount} (Ref: ${ref}).`, state.user.email);
-      document.getElementById("dep-status").textContent = "Deposit recorded and sent to Admin.";
+      await addDoc(collection(db, "deposits"), { userId: state.uid, email: state.user.email, username: state.user.username, amount, ref, status: "Pending", ts: Date.now() });
+      await addDoc(collection(db, "notifications"), { type: "deposit", title: "New Deposit Request", detail: `${state.user.username} requested ${amount} (${ref}).`, email: state.user.email, read: false, ts: Date.now() });
+      document.getElementById("dep-status").textContent = "Deposit sent to Admin.";
       e.target.reset();
     });
 
-    // Chat send
-    window.quickMsg = (txt) => {
-      document.getElementById("chat-input").value = txt;
-    };
     document.getElementById("chat-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const input = document.getElementById("chat-input");
-      const text = input.value.trim();
+      const inp = document.getElementById("chat-input");
+      const text = inp.value.trim();
       if (!text) return;
-      input.value = "";
-      await addDoc(collection(db, "chats"), {
-        userId: state.userDocId,
-        email: state.user.email,
-        username: state.user.username,
-        sender: "client",
-        text,
-        ts: Date.now()
-      });
-      await pushNotification("chat", "New Chat Message", `${state.user.username}: "${text}"`, state.user.email);
+      inp.value = "";
+      await addDoc(collection(db, "chats"), { userId: state.uid, email: state.user.email, username: state.user.username, sender: "client", text, ts: Date.now() });
+      await addDoc(collection(db, "notifications"), { type: "chat", title: "New Chat Message", detail: `${state.user.username}: ${text}`, email: state.user.email, read: false, ts: Date.now() });
     });
 
-    renderMarket();
+    const logout = async () => {
+      await showLoader("Signing out...", 3000);
+      if (state.unsubUser) state.unsubUser();
+      state.user = null; state.uid = null;
+      document.getElementById("portal-view").classList.add("hidden");
+      document.getElementById("suspended-view").classList.add("hidden");
+      document.getElementById("auth-view").classList.remove("hidden");
+    };
+    document.getElementById("signout-btn").onclick = logout;
+    document.getElementById("susp-logout").onclick = logout;
+
+    renderOverview();
   </script>
 </body>
 </html>
