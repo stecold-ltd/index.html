@@ -3,222 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StakeHold LTD</title>
+  <title>STECOLD.LTD</title>
   <style>
     :root {
-      --bg: #FFFFFF;
-      --surface: #FFF8F8;
-      --red: #C81E1E;
-      --red-dark: #991B1B;
-      --red-soft: #FEE2E2;
-      --text: #7F1D1D;
-      --muted: #991B1B;
-      --line: #FECACA;
+      --bg: #FFFFFF; --surface: #FFF8F8; --red: #C81E1E; --red-dark: #991B1B;
+      --red-soft: #FEE2E2; --text: #7F1D1D; --muted: #991B1B; --line: #FECACA;
+      --ink: #111111; --gold-o: #B68846;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; }
     a { color: var(--red); font-weight: 600; text-decoration: none; }
     a:hover { text-decoration: underline; }
-
-    .overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: #FFFFFF;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 14px;
-      padding: 24px;
-      text-align: center;
+    .brand-mark {
+      display: inline-flex; align-items: baseline; justify-content: center;
+      font-variant: small-caps; font-weight: 900; letter-spacing: 0.14em;
+      color: var(--ink); line-height: 1; text-transform: lowercase;
     }
+    .brand-mark .gold-o {
+      display: inline-block; color: var(--gold-o); font-size: 1.38em;
+      font-weight: 900; line-height: 0.82; margin: 0 0.02em;
+    }
+    .brand-box {
+      border: 2.5px solid var(--ink); background: #FFFFFF;
+      padding: 12px 22px; border-radius: 12px;
+    }
+    .overlay { position: fixed; inset: 0; z-index: 120; background: #FFFFFF; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; padding: 24px; text-align: center; }
     .overlay.show { display: flex; }
-    .logo-badge {
-      border: 3px solid var(--red);
-      color: var(--red);
-      padding: 14px 26px;
-      border-radius: 12px;
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-    .spinner {
-      width: 38px;
-      height: 38px;
-      border: 4px solid var(--red-soft);
-      border-top-color: var(--red);
-      border-radius: 999px;
-      animation: spin 0.9s linear infinite;
-    }
+    .spinner { width: 38px; height: 38px; border: 4px solid var(--red-soft); border-top-color: var(--red); border-radius: 999px; animation: spin 0.9s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
-
-    .auth-wrap {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: var(--bg);
-    }
-    .auth-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--bg);
-      border: 2px solid var(--red);
-      border-radius: 14px;
-      padding: 24px;
-    }
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 16px 0;
-    }
-    .btn {
-      border: 1.5px solid var(--red);
-      background: var(--bg);
-      color: var(--red);
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn.active, .btn.primary {
-      background: var(--red);
-      color: #FFFFFF;
-    }
+    .auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--bg); }
+    .auth-card { width: 100%; max-width: 420px; background: var(--bg); border: 2px solid var(--red); border-radius: 14px; padding: 24px; }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
+    .btn { border: 1.5px solid var(--red); background: var(--bg); color: var(--red); border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn.active, .btn.primary { background: var(--red); color: #FFFFFF; }
     label { display: block; font-size: 12px; font-weight: 700; margin-top: 12px; color: var(--red-dark); }
-    input, select {
-      width: 100%;
-      margin-top: 6px;
-      padding: 10px 12px;
-      border: 1.5px solid var(--line);
-      border-radius: 8px;
-      background: #FFFFFF;
-      color: var(--text);
-      font-size: 14px;
-    }
-
+    input { width: 100%; margin-top: 6px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: #FFFFFF; color: var(--text); font-size: 14px; }
     .app { display: none; min-height: 100vh; }
     .app.show { display: flex; }
-    aside {
-      width: 230px;
-      flex-shrink: 0;
-      border-right: 1.5px solid var(--line);
-      background: var(--surface);
-      padding: 18px 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .nav-btn {
-      width: 100%;
-      text-align: left;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--red-dark);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 6px;
-    }
-    .nav-btn.active {
-      background: var(--red);
-      color: #FFFFFF;
-    }
+    aside { width: 230px; flex-shrink: 0; border-right: 1.5px solid var(--line); background: var(--surface); padding: 18px 14px; display: flex; flex-direction: column; justify-content: space-between; }
+    .nav-btn { width: 100%; text-align: left; border: 1px solid transparent; background: transparent; color: var(--red-dark); padding: 10px 12px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 6px; }
+    .nav-btn.active { background: var(--red); color: #FFFFFF; }
     .main { flex: 1; min-width: 0; padding: 20px; }
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1.5px solid var(--line);
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-    }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1.5px solid var(--line); padding-bottom: 14px; margin-bottom: 18px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
-    .card {
-      background: #FFFFFF;
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      padding: 16px;
+    .card { background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 12px; padding: 16px; }
+    .method-btn {
+      width: 100%; text-align: left; padding: 14px; border-radius: 10px;
+      border: 1.5px solid var(--red); background: #FFFFFF; color: var(--text);
+      font-weight: 700; cursor: pointer; margin-bottom: 10px;
     }
+    .method-btn.active { background: var(--red-soft); border-width: 2px; }
     .balance-big { font-size: 32px; font-weight: 800; color: var(--red); margin: 6px 0; }
     .muted { font-size: 12px; color: var(--muted); }
-    .table-wrap {
-      max-height: 380px;
-      overflow: auto;
-      border: 1.5px solid var(--line);
-      border-radius: 10px;
-      margin-top: 10px;
-    }
+    .table-wrap { max-height: 380px; overflow: auto; border: 1.5px solid var(--line); border-radius: 10px; margin-top: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; }
     th { position: sticky; top: 0; background: var(--red); color: #FFFFFF; z-index: 2; }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 95;
-      background: rgba(127, 29, 29, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
+    .modal { position: fixed; inset: 0; z-index: 95; background: rgba(127, 29, 29, 0.45); display: none; align-items: center; justify-content: center; padding: 18px; }
     .modal.show { display: flex; }
-    .modal-box {
-      position: relative;
-      width: 100%;
-      max-width: 460px;
-      background: #FFFFFF;
-      border: 2px solid var(--red);
-      border-radius: 14px;
-      padding: 24px;
-    }
-    .close-x {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      border: 1.5px solid var(--red);
-      background: #FFFFFF;
-      color: var(--red);
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .admin-eye {
-      position: fixed;
-      right: 14px;
-      bottom: 14px;
-      z-index: 80;
-      width: 44px;
-      height: 44px;
-      border-radius: 999px;
-      border: 1.5px solid var(--red);
-      background: #FFFFFF;
-      color: var(--red);
-      font-size: 18px;
-      cursor: pointer;
-      opacity: 0;
-    }
-    .admin-eye:focus, .admin-eye.unlocked { opacity: 1; }
-
+    .modal-box { position: relative; width: 100%; max-width: 480px; background: #FFFFFF; border: 2px solid var(--red); border-radius: 14px; padding: 24px; }
+    .close-x { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 999px; border: 1.5px solid var(--red); background: #FFFFFF; color: var(--red); font-weight: 800; cursor: pointer; }
+    .chat-log { max-height: 240px; overflow: auto; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px; margin: 10px 0; background: var(--surface); }
+    .msg { padding: 8px 10px; border-radius: 8px; margin-bottom: 8px; font-size: 13px; background: #FFFFFF; border: 1px solid var(--line); }
+    .msg.admin { border-left: 4px solid var(--red); background: var(--red-soft); }
     @media (max-width: 780px) {
       .app.show { flex-direction: column; }
       aside { width: 100%; border-right: 0; border-bottom: 1.5px solid var(--line); }
@@ -229,32 +77,29 @@
 </head>
 <body>
   <div id="loaderOverlay" class="overlay">
-    <div class="logo-badge">StakeHold LTD</div>
+    <div class="brand-box"><span class="brand-mark" style="font-size:24px;">stec<span class="gold-o">o</span>ld.ltd</span></div>
     <div class="spinner"></div>
     <div id="loaderMsg" class="muted" style="font-weight:700;">Loading...</div>
   </div>
 
   <section id="authView" class="auth-wrap">
     <div class="auth-card">
-      <div class="logo-badge" style="font-size:20px;text-align:center;">StakeHold LTD</div>
+      <div class="brand-box" style="text-align:center;"><span class="brand-mark" style="font-size:20px;">stec<span class="gold-o">o</span>ld.ltd</span></div>
       <div class="mode-switch">
         <button id="btnModeSignup" class="btn active" type="button" onclick="switchAuthMode('signup')">Sign Up</button>
         <button id="btnModeSignin" class="btn" type="button" onclick="switchAuthMode('signin')">Sign In</button>
       </div>
-
       <form id="signupForm" onsubmit="handleSignUp(event)">
         <label>Username<input id="regUsername" type="text" required placeholder="Enter username" /></label>
         <label>Email<input id="regEmail" type="email" required placeholder="stecoldltd@gmail.com" /></label>
         <label>Passcode<input id="regPass" type="password" required placeholder="Create passcode" /></label>
         <button class="btn primary" style="width:100%;margin-top:16px;" type="submit">Sign Up</button>
       </form>
-
       <form id="signinForm" style="display:none;" onsubmit="handleSignIn(event)">
         <label>Username<input id="loginUsername" type="text" required placeholder="Enter username" /></label>
         <label>Passcode<input id="loginPass" type="password" required placeholder="Enter passcode" /></label>
         <button class="btn primary" style="width:100%;margin-top:16px;" type="submit">Sign In</button>
       </form>
-
       <div class="muted" style="margin-top:14px;text-align:center;">
         Support: stecoldltd@gmail.com · Telegram: <a href="https://t.me/atalie_sterling" target="_blank" rel="noreferrer">@atalie_sterling</a>
       </div>
@@ -264,17 +109,18 @@
   <section id="appView" class="app">
     <aside>
       <div>
-        <div class="logo-badge" style="font-size:15px;padding:10px 12px;margin-bottom:14px;">StakeHold LTD</div>
+        <div class="brand-box" style="padding:10px 12px;margin-bottom:14px;text-align:center;"><span class="brand-mark" style="font-size:15px;">stec<span class="gold-o">o</span>ld.ltd</span></div>
         <div class="side-nav">
           <button class="nav-btn active" data-nav="overview" onclick="showSection('overview')">Overview</button>
           <button class="nav-btn" data-nav="portfolio" onclick="showSection('portfolio')">Portfolio</button>
           <button class="nav-btn" data-nav="assets" onclick="showSection('assets')">Assets</button>
           <button class="nav-btn" data-nav="deposit" onclick="startDepositFlow()">Deposit</button>
           <button class="nav-btn" data-nav="withdraw" onclick="startWithdrawFlow()">Withdraw</button>
+          <button class="nav-btn" type="button" onclick="openChat()">Live Chat</button>
         </div>
       </div>
       <div class="muted" style="border-top:1px solid var(--line);padding-top:12px;">
-        <div><strong>StakeHold LTD</strong></div>
+        <div><span class="brand-mark" style="font-size:12px;">stec<span class="gold-o">o</span>ld.ltd</span></div>
         <div>stecoldltd@gmail.com</div>
         <div>Telegram: <a href="https://t.me/atalie_sterling" target="_blank" rel="noreferrer">@atalie_sterling</a></div>
         <button class="btn" style="width:100%;margin-top:10px;padding:7px;" type="button" onclick="signOut()">Sign Out</button>
@@ -284,12 +130,13 @@
     <div class="main">
       <div class="topbar">
         <div>
-          <h1 style="margin:0;font-size:22px;color:var(--red);">StakeHold LTD Overview</h1>
+          <h1 style="margin:0;font-size:22px;color:var(--red);"><span class="brand-mark" style="font-size:20px;">stec<span class="gold-o">o</span>ld.ltd</span> Overview</h1>
           <div class="muted">Client: <strong id="topUsername"></strong> · Contact: stecoldltd@gmail.com · Telegram: @atalie_sterling</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn primary" type="button" onclick="startDepositFlow()">Deposit</button>
           <button class="btn" type="button" onclick="startWithdrawFlow()">Withdraw</button>
+          <button class="btn" type="button" onclick="openChat()">Live Chat</button>
         </div>
       </div>
 
@@ -305,16 +152,12 @@
           <div class="card">
             <div class="muted">BITCOIN (BTC)</div>
             <div class="balance-big" style="font-size:24px;">$97,842.16</div>
-            <svg viewBox="0 0 220 52" width="100%" height="52">
-              <polyline fill="none" stroke="#C81E1E" stroke-width="2.5" points="0,42 35,36 70,39 105,24 140,28 175,14 220,9" />
-            </svg>
+            <svg viewBox="0 0 220 52" width="100%" height="52"><polyline fill="none" stroke="#C81E1E" stroke-width="2.5" points="0,42 35,36 70,39 105,24 140,28 175,14 220,9" /></svg>
           </div>
           <div class="card">
             <div class="muted">TESLA (TSLA)</div>
             <div class="balance-big" style="font-size:24px;">$248.50</div>
-            <svg viewBox="0 0 220 52" width="100%" height="52">
-              <polyline fill="none" stroke="#C81E1E" stroke-width="2.5" points="0,20 35,28 70,22 105,33 140,26 175,18 220,12" />
-            </svg>
+            <svg viewBox="0 0 220 52" width="100%" height="52"><polyline fill="none" stroke="#C81E1E" stroke-width="2.5" points="0,20 35,28 70,22 105,33 140,26 175,18 220,12" /></svg>
           </div>
         </div>
 
@@ -328,15 +171,7 @@
           </div>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Investor</th>
-                  <th>Country</th>
-                  <th>Amount</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
+              <thead><tr><th>#</th><th>Investor</th><th>Country</th><th>Amount</th><th>Status</th></tr></thead>
               <tbody id="investorsBody"></tbody>
             </table>
           </div>
@@ -373,22 +208,55 @@
       <div id="sec-deposit" style="display:none;">
         <div class="grid-2">
           <div class="card" style="border-width:2px;border-color:var(--red);">
-            <h2 style="margin:0 0 10px;font-size:18px;color:var(--red);">NGN Deposit Account Details</h2>
-            <div><strong>Account Number:</strong> <span style="font-size:18px;color:var(--red);">9850324487</span></div>
-            <div style="margin-top:6px;"><strong>Account Name:</strong> Queen Oko</div>
-            <div style="margin-top:6px;"><strong>Bank:</strong> Nombank MFB</div>
-            <div style="margin-top:6px;"><strong>Email:</strong> stecoldltd@gmail.com</div>
-            <div style="margin-top:12px;padding:10px;border-radius:8px;background:var(--red-soft);font-size:13px;">
-              After payment, screenshots must be sent to <strong>Natalia Sterling</strong> on Telegram:
-              <a href="https://t.me/atalie_sterling" target="_blank" rel="noreferrer">@atalie_sterling</a>.
+            <h2 style="margin:0 0 10px;font-size:18px;color:var(--red);">Choose Deposit Method</h2>
+            <button id="btnMethodBank" class="method-btn active" type="button" onclick="selectDepositMethod('bank')">
+              Bank transfer [Nigerian Naira only] [OPay/Paycom]
+            </button>
+            <button id="btnMethodBtc" class="method-btn" type="button" onclick="selectDepositMethod('btc')">
+              Crypto wallet transfer (BTC Bitcoin)
+            </button>
+            <button id="btnMethodGift" class="method-btn" type="button" onclick="selectDepositMethod('gift')">
+              Gift card payment
+            </button>
+
+            <div id="methodBankBox" style="margin-top:12px;padding:12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);">
+              <div><strong>Method:</strong> Bank transfer [Nigerian Naira only] [OPay/Paycom]</div>
+              <div style="margin-top:6px;"><strong>Account Number:</strong> <span style="font-size:18px;color:var(--red);">7071811561</span></div>
+              <div style="margin-top:6px;"><strong>Bank:</strong> PalmPay</div>
+              <div style="margin-top:6px;"><strong>Account Name:</strong> Queen Oko</div>
+              <div style="margin-top:6px;"><strong>Email:</strong> stecoldltd@gmail.com</div>
+              <div style="margin-top:10px;padding:10px;border-radius:8px;background:var(--red-soft);font-size:13px;">
+                After payment, send screenshots to <strong>Natalia Sterling</strong> on Telegram:
+                <a href="https://t.me/atalie_sterling" target="_blank" rel="noreferrer">@atalie_sterling</a>.
+              </div>
+              <button class="btn" style="margin-top:10px;" type="button" onclick="copyText('7071811561', 'Account number 7071811561 copied.')">Copy Account Number</button>
             </div>
-            <button class="btn" style="margin-top:12px;" type="button" onclick="copyAccountNumber()">Copy Account Number</button>
+
+            <div id="methodBtcBox" style="display:none;margin-top:12px;padding:12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);">
+              <div><strong>Method:</strong> Crypto wallet transfer (BTC Bitcoin)</div>
+              <div style="margin-top:6px;word-break:break-all;"><strong>BTC Wallet Address:</strong> <span style="color:var(--red);font-weight:700;">1FJh1HD5F2HRFYauZPsydx1L8Zfss8hKjR</span></div>
+              <div style="margin-top:6px;"><strong>Email:</strong> stecoldltd@gmail.com</div>
+              <div style="margin-top:10px;padding:10px;border-radius:8px;background:var(--red-soft);font-size:13px;">
+                Send transfer proof to <strong>Natalia Sterling</strong> on Telegram:
+                <a href="https://t.me/atalie_sterling" target="_blank" rel="noreferrer">@atalie_sterling</a>.
+              </div>
+              <button class="btn" style="margin-top:10px;" type="button" onclick="copyText('1FJh1HD5F2HRFYauZPsydx1L8Zfss8hKjR', 'BTC wallet address copied.')">Copy BTC Address</button>
+            </div>
+
+            <div id="methodGiftBox" style="display:none;margin-top:12px;padding:12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);">
+              <div><strong>Method:</strong> Gift card payment</div>
+              <div style="margin-top:10px;padding:10px;border-radius:8px;background:var(--red-soft);font-size:13px;">
+                To pay for gift card, send the scratch code to the Telegram username <strong>Natalia Sterling</strong>
+                (<a href="https://t.me/atalie_sterling" target="_blank" rel="noreferrer">@atalie_sterling</a>).
+              </div>
+              <div style="margin-top:6px;"><strong>Email:</strong> stecoldltd@gmail.com</div>
+            </div>
           </div>
 
           <form class="card" onsubmit="submitDepositLog(event)">
             <h3 style="margin:0 0 8px;color:var(--red);">Record Deposit Request</h3>
-            <label>Amount (NGN)<input id="depAmount" type="number" min="1" step="any" required /></label>
-            <label>Sender / Reference<input id="depRef" type="text" placeholder="Transfer reference" /></label>
+            <label>Amount<input id="depAmount" type="number" min="1" step="any" required /></label>
+            <label>Sender / Reference / Card Note<input id="depRef" type="text" placeholder="Transfer ref, TXID, or card note" /></label>
             <button class="btn primary" style="width:100%;margin-top:14px;" type="submit">Submit Deposit Record</button>
           </form>
         </div>
@@ -399,7 +267,7 @@
   <div id="withdrawModal" class="modal">
     <div class="modal-box">
       <button class="close-x" type="button" aria-label="Close" onclick="closeWithdrawToHome()">X</button>
-      <div class="logo-badge" style="font-size:18px;margin-bottom:14px;">StakeHold LTD</div>
+      <div class="brand-box" style="margin-bottom:14px;"><span class="brand-mark" style="font-size:18px;">stec<span class="gold-o">o</span>ld.ltd</span></div>
       <h2 style="margin:0 0 8px;color:var(--red);">Withdrawal due date, not made</h2>
       <p class="muted" style="font-size:13px;">
         Contact support at <strong>stecoldltd@gmail.com</strong> or Telegram <strong>Natalia Sterling</strong> (<a href="https://t.me/atalie_sterling" target="_blank" rel="noreferrer">@atalie_sterling</a>).
@@ -408,95 +276,56 @@
     </div>
   </div>
 
-  <button id="adminEyeBtn" class="admin-eye" type="button" aria-label="Admin Portal" onclick="openAdminModal()">&#128065;</button>
-
-  <div id="adminModal" class="modal">
-    <div class="modal-box" style="max-width:640px;">
-      <button class="close-x" type="button" aria-label="Close Admin" onclick="closeAdminModal()">X</button>
-      <h2 style="margin:0 0 4px;color:var(--red);">StakeHold LTD — Admin Portal</h2>
-      <div class="muted">Auto-locks after 5 minutes</div>
-
-      <div id="adminPinPanel" style="margin-top:16px;">
-        <label>Admin PIN<input id="adminPinInput" type="password" inputmode="numeric" placeholder="Enter PIN" /></label>
-        <div style="display:flex;gap:8px;margin-top:12px;">
-          <button class="btn" type="button" onclick="toggleAdminPinVis()">Show / Hide</button>
-          <button class="btn primary" type="button" onclick="unlockAdmin()">Unlock</button>
-        </div>
-        <div id="adminPinError" style="color:var(--red);font-size:13px;margin-top:8px;"></div>
-      </div>
-
-      <div id="adminDashboard" style="display:none;margin-top:16px;">
-        <div class="card" style="margin-bottom:12px;">
-          <strong>Client Accounts</strong>
-          <div id="adminAccountsList" class="muted" style="margin-top:6px;">No client accounts yet.</div>
-        </div>
-
-        <div class="card" style="margin-bottom:12px;">
-          <strong>Adjust Client Balance (USD)</strong>
-          <div class="grid-2" style="margin-top:8px;">
-            <select id="adminClientSelect"></select>
-            <input id="adminBalanceInput" type="number" step="any" placeholder="Amount USD (e.g. 500)" />
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-            <button class="btn primary" type="button" onclick="adminSetBalance()">Save Balance</button>
-            <button class="btn" type="button" onclick="adminAdjustBalance(1)">+ Credit</button>
-            <button class="btn" type="button" onclick="adminAdjustBalance(-1)">- Debit</button>
-            <button class="btn" type="button" onclick="lockAdmin()">Lock Now</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <strong>Logged Deposits</strong>
-          <div id="adminDepositsList" class="muted" style="margin-top:6px;">No deposit logs yet.</div>
-        </div>
-      </div>
+  <div id="chatModal" class="modal">
+    <div class="modal-box">
+      <button class="close-x" type="button" aria-label="Close Chat" onclick="closeChat()">X</button>
+      <h2 style="margin:0 0 4px;color:var(--red);">STECOLD.LTD — Live Chat</h2>
+      <div class="muted">Telegram desk: <a href="https://t.me/atalie_sterling" target="_blank" rel="noreferrer">@atalie_sterling</a></div>
+      <div id="chatLog" class="chat-log"></div>
+      <form style="display:flex;gap:8px;" onsubmit="sendChatMessage(event)">
+        <input id="chatInput" type="text" required placeholder="Type your message..." style="margin-top:0;flex:1;" />
+        <button class="btn primary" type="submit">Send</button>
+      </form>
     </div>
   </div>
 
-  <script>
-    const STORAGE_KEY = "stakehold_ltd_store_v1";
-    const ADMIN_PIN = "2905";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, getDoc, addDoc,
+      onSnapshot, query, where
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAGqzwXdaW4f3YZdpUeWXPREA3sOgVb-38",
+      authDomain: "stecoldltd-228fc.firebaseapp.com",
+      projectId: "stecoldltd-228fc",
+      storageBucket: "stecoldltd-228fc.firebasestorage.app",
+      messagingSenderId: "95431041832",
+      appId: "1:95431041832:web:7f28ffba181bb0788c261d",
+      measurementId: "G-KVCPJGW9XG"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
     const FIRST_NAMES = ["Amina","Chinedu","Sophia","Liam","Ngozi","Mateo","Elena","Tariq","Zara","Kwame","Hannah","Darius","Fatima","Leo","Tunde","Chloe","Yusuf","Maya","Kofi","Nadia"];
     const LAST_NAMES = ["Okafor","Mensah","Bennett","Alvarez","Adeyemi","Patel","Brooks","Kalu","Silva","Nwosu","Grant","Bello","Chen","Ross","Obi","Diaz","Cole","Sanni","Ward","Eze"];
     const COUNTRIES = ["Nigeria","United Kingdom","United States","Canada","Ghana","Germany","Kenya","UAE","South Africa","France"];
+    const INVESTORS = Array.from({ length: 400 }, (_, i) => ({
+      rank: i + 1,
+      name: FIRST_NAMES[(i * 7) % FIRST_NAMES.length] + " " + LAST_NAMES[(i * 13 + 3) % LAST_NAMES.length],
+      country: COUNTRIES[(i * 5) % COUNTRIES.length],
+      amount: ((i * 1375 + 2400) % 98500) + 500,
+      status: i % 6 === 0 ? "Pending" : "Active"
+    }));
 
-    const INVESTORS = Array.from({ length: 400 }, (_, i) => {
-      const fn = FIRST_NAMES[(i * 7) % FIRST_NAMES.length];
-      const ln = LAST_NAMES[(i * 13 + 3) % LAST_NAMES.length];
-      const country = COUNTRIES[(i * 5) % COUNTRIES.length];
-      const amount = ((i * 1375 + 2400) % 98500) + 500;
-      const status = i % 6 === 0 ? "Pending" : "Active";
-      return { rank: i + 1, name: fn + " " + ln, country, amount, status };
-    });
+    let activeUsername = sessionStorage.getItem("stakehold_user") || "";
+    let selectedDepositMethod = "bank";
+    let unsubAccount = null, unsubDeposits = null, unsubChat = null;
 
-    let store = { accounts: [], activeUsername: "", deposits: [] };
-    let adminUnlocked = false;
-    let autoLockTimer = null;
-
-    function loadStore() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (raw && Array.isArray(raw.accounts)) store = raw;
-      } catch {}
-    }
-
-    function saveStore() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch {}
-      renderAll();
-    }
-
-    window.addEventListener("storage", (e) => {
-      if (e.key === STORAGE_KEY) { loadStore(); renderAll(); }
-    });
-
-    function esc(s) {
-      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
-
-    function fmtMoney(n) {
-      const v = Number.isFinite(Number(n)) ? Number(n) : 0;
-      return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const fmtMoney = n => "$" + (Number.isFinite(Number(n)) ? Number(n) : 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     function showBanner(msg) {
       const el = document.getElementById("bannerMsg");
@@ -504,241 +333,188 @@
       el.style.display = "block";
     }
 
-    function runThreeSecLoader(msg, callback) {
-      const overlay = document.getElementById("loaderOverlay");
+    function runThreeSecLoader(msg, cb) {
+      const el = document.getElementById("loaderOverlay");
       document.getElementById("loaderMsg").textContent = msg;
-      overlay.classList.add("show");
-      setTimeout(() => {
-        overlay.classList.remove("show");
-        if (typeof callback === "function") callback();
-      }, 3000);
+      el.classList.add("show");
+      setTimeout(() => { el.classList.remove("show"); if (cb) cb(); }, 3000);
     }
 
-    function switchAuthMode(mode) {
+    window.switchAuthMode = mode => {
       const isSignup = mode === "signup";
       document.getElementById("signupForm").style.display = isSignup ? "block" : "none";
       document.getElementById("signinForm").style.display = isSignup ? "none" : "block";
       document.getElementById("btnModeSignup").classList.toggle("active", isSignup);
       document.getElementById("btnModeSignin").classList.toggle("active", !isSignup);
+    };
+
+    window.showSection = sec => {
+      ["overview", "portfolio", "assets", "deposit"].forEach(n => {
+        document.getElementById("sec-" + n).style.display = n === sec ? "block" : "none";
+      });
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-nav") === sec));
+    };
+
+    function enterDashboard(sec = "overview") {
+      document.getElementById("authView").style.display = "none";
+      document.getElementById("appView").classList.add("show");
+      showSection(sec);
+      bindClientListeners();
     }
 
-    function activeAccount() {
-      return store.accounts.find(a => a.username === store.activeUsername) || null;
+    function bindClientListeners() {
+      if (unsubAccount) unsubAccount();
+      if (unsubDeposits) unsubDeposits();
+      if (unsubChat) unsubChat();
+      if (!activeUsername) return;
+
+      const key = activeUsername.toLowerCase();
+      document.getElementById("topUsername").textContent = activeUsername;
+      document.getElementById("dashUsername").textContent = activeUsername;
+
+      unsubAccount = onSnapshot(doc(db, "accounts", key), snap => {
+        const data = snap.data();
+        const bal = data ? Number(data.balance || 0) : 0;
+        document.getElementById("dashBalance").textContent = fmtMoney(bal);
+      });
+
+      unsubDeposits = onSnapshot(query(collection(db, "deposits"), where("usernameLower", "==", key)), snap => {
+        const rows = snap.docs.map(d => d.data());
+        document.getElementById("clientTxList").innerHTML = rows.length
+          ? rows.map(d => "<div style='padding:6px 0;border-bottom:1px solid var(--line);'>" + esc(d.method || "Deposit") + " · " + Number(d.amountNGN).toLocaleString() + " (" + esc(d.ref) + ") · " + esc(d.at) + "</div>").join("")
+          : "No transactions recorded yet.";
+      });
+
+      unsubChat = onSnapshot(query(collection(db, "messages"), where("usernameLower", "==", key)), snap => {
+        const msgs = snap.docs.map(d => d.data()).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        document.getElementById("chatLog").innerHTML = msgs.length
+          ? msgs.map(m => "<div class='msg " + (m.sender === "admin" ? "admin" : "") + "'><strong>" + esc(m.senderLabel) + "</strong>: " + esc(m.text) + "</div>").join("")
+          : "<div class='muted'>No messages yet.</div>";
+      });
     }
 
-    function handleSignUp(e) {
+    window.handleSignUp = async e => {
       e.preventDefault();
       const username = document.getElementById("regUsername").value.trim();
       const email = document.getElementById("regEmail").value.trim();
       const pass = document.getElementById("regPass").value;
-      if (!username || !email || !pass) return;
-      if (store.accounts.some(a => a.username.toLowerCase() === username.toLowerCase())) {
-        alert("Username already exists.");
-        return;
-      }
-      runThreeSecLoader("Preparing your StakeHold LTD dashboard...", () => {
-        store.accounts.push({ username, email, pass, balance: 0 });
-        store.activeUsername = username;
-        saveStore();
+      const key = username.toLowerCase();
+      const existing = await getDoc(doc(db, "accounts", key));
+      if (existing.exists()) { alert("Username already exists."); return; }
+
+      runThreeSecLoader("Preparing your STECOLD.LTD dashboard...", async () => {
+        await setDoc(doc(db, "accounts", key), {
+          username, usernameLower: key, email, pass, balance: 0, createdAt: Date.now()
+        });
+        await addDoc(collection(db, "notifications"), {
+          type: "signup", username, email, text: "New client signed up: " + username, ts: Date.now(), read: false
+        });
+        activeUsername = username;
+        sessionStorage.setItem("stakehold_user", username);
         enterDashboard("overview");
         e.target.reset();
       });
-    }
+    };
 
-    function handleSignIn(e) {
+    window.handleSignIn = async e => {
       e.preventDefault();
       const username = document.getElementById("loginUsername").value.trim();
       const pass = document.getElementById("loginPass").value;
-      const found = store.accounts.find(a => a.username.toLowerCase() === username.toLowerCase() && a.pass === pass);
-      if (!found) {
-        alert("Invalid username or passcode.");
-        return;
-      }
-      runThreeSecLoader("Signing into StakeHold LTD...", () => {
-        store.activeUsername = found.username;
-        saveStore();
+      const snap = await getDoc(doc(db, "accounts", username.toLowerCase()));
+      if (!snap.exists() || snap.data().pass !== pass) { alert("Invalid username or passcode."); return; }
+      runThreeSecLoader("Signing into STECOLD.LTD...", () => {
+        activeUsername = snap.data().username;
+        sessionStorage.setItem("stakehold_user", activeUsername);
         enterDashboard("overview");
         e.target.reset();
       });
-    }
+    };
 
-    function signOut() {
-      store.activeUsername = "";
-      saveStore();
+    window.signOut = () => {
+      activeUsername = "";
+      sessionStorage.removeItem("stakehold_user");
       document.getElementById("appView").classList.remove("show");
       document.getElementById("authView").style.display = "flex";
       switchAuthMode("signup");
-    }
+    };
 
-    function enterDashboard(section) {
-      document.getElementById("authView").style.display = "none";
-      document.getElementById("appView").classList.add("show");
-      showSection(section || "overview");
-    }
+    window.startDepositFlow = () => {
+      runThreeSecLoader("Loading STECOLD.LTD deposit options...", () => enterDashboard("deposit"));
+    };
 
-    function showSection(sec) {
-      ["overview", "portfolio", "assets", "deposit"].forEach(name => {
-        document.getElementById("sec-" + name).style.display = name === sec ? "block" : "none";
-      });
-      document.querySelectorAll(".nav-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-nav") === sec);
-      });
-    }
+    window.selectDepositMethod = method => {
+      const apply = () => {
+        selectedDepositMethod = method;
+        document.getElementById("btnMethodBank").classList.toggle("active", method === "bank");
+        document.getElementById("btnMethodBtc").classList.toggle("active", method === "btc");
+        document.getElementById("btnMethodGift").classList.toggle("active", method === "gift");
+        document.getElementById("methodBankBox").style.display = method === "bank" ? "block" : "none";
+        document.getElementById("methodBtcBox").style.display = method === "btc" ? "block" : "none";
+        document.getElementById("methodGiftBox").style.display = method === "gift" ? "block" : "none";
+      };
+      if (method === "gift") {
+        runThreeSecLoader("Loading gift card payment instructions...", apply);
+      } else {
+        apply();
+      }
+    };
 
-    function startDepositFlow() {
-      runThreeSecLoader("Connecting to deposit channel...", () => {
-        runThreeSecLoader("Loading StakeHold LTD NGN details...", () => {
-          enterDashboard("deposit");
-        });
-      });
-    }
+    window.startWithdrawFlow = () => {
+      runThreeSecLoader("Checking withdrawal schedule...", () => document.getElementById("withdrawModal").classList.add("show"));
+    };
 
-    function startWithdrawFlow() {
-      runThreeSecLoader("Checking withdrawal schedule...", () => {
-        document.getElementById("withdrawModal").classList.add("show");
-      });
-    }
-
-    function closeWithdrawToHome() {
+    window.closeWithdrawToHome = () => {
       document.getElementById("withdrawModal").classList.remove("show");
       enterDashboard("overview");
-    }
+    };
 
-    function copyAccountNumber() {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText("9850324487").catch(() => {});
-      }
-      showBanner("Account number 9850324487 copied. Send payment screenshot to Natalia Sterling (@atalie_sterling).");
-    }
+    window.copyText = (value, msg) => {
+      navigator.clipboard?.writeText(value).catch(() => {});
+      showBanner(msg + " Send proof to Natalia Sterling (@atalie_sterling).");
+    };
 
-    function submitDepositLog(e) {
+    window.submitDepositLog = async e => {
       e.preventDefault();
-      const acc = activeAccount();
-      if (!acc) return;
+      if (!activeUsername) return;
       const amountNGN = Number(document.getElementById("depAmount").value);
       const ref = document.getElementById("depRef").value.trim() || "Manual Transfer";
-      if (!Number.isFinite(amountNGN) || amountNGN <= 0) return;
-      store.deposits.unshift({
-        username: acc.username,
-        amountNGN,
-        ref,
-        at: new Date().toLocaleString()
+      const labelMap = {
+        bank: "Bank transfer [Nigerian Naira only] [OPay/Paycom]",
+        btc: "Crypto wallet transfer (BTC Bitcoin)",
+        gift: "Gift card payment"
+      };
+      await addDoc(collection(db, "deposits"), {
+        username: activeUsername, usernameLower: activeUsername.toLowerCase(),
+        method: labelMap[selectedDepositMethod] || selectedDepositMethod,
+        amountNGN, ref, at: new Date().toLocaleString(), ts: Date.now()
       });
-      saveStore();
       e.target.reset();
-      showBanner("Deposit logged. Send payment screenshot to Natalia Sterling (@atalie_sterling) on Telegram.");
-    }
+      showBanner("Deposit logged. Send proof/screenshot to Natalia Sterling (@atalie_sterling) on Telegram.");
+    };
 
-    function renderInvestors() {
+    window.openChat = () => { document.getElementById("chatModal").classList.add("show"); bindClientListeners(); };
+    window.closeChat = () => { document.getElementById("chatModal").classList.remove("show"); };
+    window.sendChatMessage = async e => {
+      e.preventDefault();
+      if (!activeUsername) return;
+      const text = document.getElementById("chatInput").value.trim();
+      await addDoc(collection(db, "messages"), {
+        username: activeUsername, usernameLower: activeUsername.toLowerCase(),
+        sender: "client", senderLabel: activeUsername, text, ts: Date.now()
+      });
+      document.getElementById("chatInput").value = "";
+    };
+
+    window.renderInvestors = () => {
       const q = (document.getElementById("investorSearch").value || "").trim().toLowerCase();
-      const list = q
-        ? INVESTORS.filter(row => row.name.toLowerCase().includes(q) || row.country.toLowerCase().includes(q))
-        : INVESTORS;
-      document.getElementById("investorsBody").innerHTML = list.map(row =>
-        "<tr><td>" + row.rank + "</td><td>" + esc(row.name) + "</td><td>" + esc(row.country) + "</td><td>" + fmtMoney(row.amount) + "</td><td>" + esc(row.status) + "</td></tr>"
+      const rows = q ? INVESTORS.filter(r => r.name.toLowerCase().includes(q) || r.country.toLowerCase().includes(q)) : INVESTORS;
+      document.getElementById("investorsBody").innerHTML = rows.map(r =>
+        "<tr><td>" + r.rank + "</td><td>" + esc(r.name) + "</td><td>" + esc(r.country) + "</td><td>" + fmtMoney(r.amount) + "</td><td>" + esc(r.status) + "</td></tr>"
       ).join("");
-    }
+    };
 
-    function openAdminModal() {
-      document.getElementById("adminPinError").textContent = "";
-      document.getElementById("adminModal").classList.add("show");
-      renderAdmin();
-    }
-    function closeAdminModal() {
-      document.getElementById("adminModal").classList.remove("show");
-    }
-    function toggleAdminPinVis() {
-      const inp = document.getElementById("adminPinInput");
-      inp.type = inp.type === "password" ? "text" : "password";
-    }
-    function unlockAdmin() {
-      if (document.getElementById("adminPinInput").value === ADMIN_PIN) {
-        adminUnlocked = true;
-        document.getElementById("adminEyeBtn").classList.add("unlocked");
-        document.getElementById("adminPinPanel").style.display = "none";
-        document.getElementById("adminDashboard").style.display = "block";
-        clearTimeout(autoLockTimer);
-        autoLockTimer = setTimeout(lockAdmin, 5 * 60 * 1000);
-        renderAdmin();
-      } else {
-        document.getElementById("adminPinError").textContent = "Incorrect PIN.";
-      }
-    }
-    function lockAdmin() {
-      adminUnlocked = false;
-      clearTimeout(autoLockTimer);
-      document.getElementById("adminPinInput").value = "";
-      document.getElementById("adminEyeBtn").classList.remove("unlocked");
-      document.getElementById("adminPinPanel").style.display = "block";
-      document.getElementById("adminDashboard").style.display = "none";
-    }
-    function adminSetBalance() {
-      const targetUser = document.getElementById("adminClientSelect").value;
-      const val = Number(document.getElementById("adminBalanceInput").value);
-      const acc = store.accounts.find(a => a.username === targetUser);
-      if (!acc || !Number.isFinite(val) || val < 0) return;
-      acc.balance = Number(val.toFixed(2));
-      document.getElementById("adminBalanceInput").value = "";
-      saveStore();
-      showBanner("Updated balance for " + acc.username + " to " + fmtMoney(acc.balance) + ".");
-    }
-    function adminAdjustBalance(direction) {
-      const targetUser = document.getElementById("adminClientSelect").value;
-      const delta = Number(document.getElementById("adminBalanceInput").value);
-      const acc = store.accounts.find(a => a.username === targetUser);
-      if (!acc || !Number.isFinite(delta) || delta <= 0) return;
-      acc.balance = Math.max(0, Number((Number(acc.balance || 0) + direction * delta).toFixed(2)));
-      document.getElementById("adminBalanceInput").value = "";
-      saveStore();
-      showBanner(
-        (direction > 0 ? "Credited " : "Debited ") +
-        fmtMoney(delta) +
-        " on " +
-        acc.username +
-        " (New balance: " +
-        fmtMoney(acc.balance) +
-        ")."
-      );
-    }
-    function renderAdmin() {
-      if (!adminUnlocked) return;
-      document.getElementById("adminAccountsList").innerHTML = store.accounts.length
-        ? store.accounts.map(a => "<div style='padding:4px 0;border-bottom:1px solid var(--line);'><strong>" + esc(a.username) + "</strong> · " + esc(a.email) + " · <strong>" + fmtMoney(a.balance) + "</strong></div>").join("")
-        : "No client accounts yet.";
-
-      const prev = document.getElementById("adminClientSelect").value;
-      document.getElementById("adminClientSelect").innerHTML = store.accounts
-        .map(a => "<option value='" + esc(a.username) + "'" + (a.username === prev ? " selected" : "") + ">" + esc(a.username) + " (" + fmtMoney(a.balance) + ")</option>")
-        .join("");
-
-      document.getElementById("adminDepositsList").innerHTML = store.deposits.length
-        ? store.deposits.map(d => "<div style='padding:4px 0;border-bottom:1px solid var(--line);'><strong>" + esc(d.username) + "</strong> · NGN " + Number(d.amountNGN).toLocaleString() + " · " + esc(d.ref) + " · " + esc(d.at) + "</div>").join("")
-        : "No deposit logs yet.";
-    }
-
-    function renderAll() {
-      const acc = activeAccount();
-      const uname = acc ? acc.username : "";
-      const bal = acc ? acc.balance : 0;
-      document.getElementById("topUsername").textContent = uname;
-      document.getElementById("dashUsername").textContent = uname;
-      document.getElementById("dashBalance").textContent = fmtMoney(bal);
-
-      if (acc) {
-        const mine = store.deposits.filter(d => d.username === acc.username);
-        document.getElementById("clientTxList").innerHTML = mine.length
-          ? mine.map(d => "<div style='padding:6px 0;border-bottom:1px solid var(--line);'>Deposit NGN " + Number(d.amountNGN).toLocaleString() + " (" + esc(d.ref) + ") · " + esc(d.at) + "</div>").join("")
-          : "No transactions recorded yet.";
-      }
-      renderAdmin();
-    }
-
-    loadStore();
     renderInvestors();
-    renderAll();
-    if (activeAccount()) {
-      enterDashboard("overview");
-    }
+    if (activeUsername) enterDashboard("overview");
   </script>
 </body>
 </html>
