@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STECOLD.LTD — Admin</title>
+  <style>
+    :root { --bg: #FFFFFF; --surface: #FFF8F8; --red: #C81E1E; --text: #7F1D1D; --line: #FECACA; --soft: #FEE2E2; --ink: #111111; --gold-o: #B68846; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; padding: 20px; }
+    .brand-mark { display: inline-flex; align-items: baseline; font-variant: small-caps; font-weight: 900; letter-spacing: 0.14em; color: var(--ink); line-height: 1; text-transform: lowercase; }
+    .brand-mark .gold-o { display: inline-block; color: var(--gold-o); font-size: 1.38em; font-weight: 900; line-height: 0.82; margin: 0 0.02em; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .card { border: 1.5px solid var(--line); border-radius: 12px; padding: 16px; background: #FFFFFF; margin-bottom: 14px; }
+    .alert { border: 2px solid var(--red); background: var(--soft); padding: 12px; border-radius: 10px; font-weight: 700; margin-bottom: 14px; display: none; }
+    .btn { border: 1.5px solid var(--red); background: #FFFFFF; color: var(--red); border-radius: 8px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
+    .btn.primary { background: var(--red); color: #FFFFFF; }
+    input, select { width: 100%; padding: 10px; border: 1.5px solid var(--line); border-radius: 8px; margin-top: 6px; font-size: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .row { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .chat-log { max-height: 240px; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1 style="color:var(--red);margin:0 0 4px;"><span class="brand-mark" style="font-size:22px;">stec<span class="gold-o">o</span>ld.ltd</span> — Admin Portal</h1>
+    <div style="font-size:12px;margin-bottom:14px;">Auto-locks after 5 minutes · Client Link: index.html</div>
+
+    <div id="notifBanner" class="alert"></div>
+
+    <div id="pinGate" class="card" style="max-width:360px;">
+      <label>Admin PIN<input id="pinInput" type="password" inputmode="numeric" placeholder="Enter PIN" /></label>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button class="btn" type="button" onclick="togglePin()">Show / Hide</button>
+        <button class="btn primary" type="button" onclick="unlockAdmin()">Unlock</button>
+      </div>
+      <div id="pinErr" style="color:var(--red);font-size:13px;margin-top:8px;"></div>
+    </div>
+
+    <div id="adminPanel" style="display:none;">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>New Client Sign-Up Notifications</strong>
+          <button class="btn" type="button" onclick="lockAdmin()">Lock Now</button>
+        </div>
+        <div id="notifList" style="margin-top:8px;font-size:13px;">Waiting for sign-ups...</div>
+      </div>
+
+      <div class="card">
+        <strong>Client Accounts & Balance Control (USD)</strong>
+        <div id="accountsList" style="margin:8px 0;">Loading...</div>
+        <div class="grid-2">
+          <select id="clientSelect"></select>
+          <input id="balInput" type="number" step="any" placeholder="Amount USD (e.g. 500)" />
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+          <button class="btn primary" type="button" onclick="setExactBalance()">Save Balance</button>
+          <button class="btn" type="button" onclick="adjustBalance(1)">+ Credit</button>
+          <button class="btn" type="button" onclick="adjustBalance(-1)">- Debit</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <strong>Logged Deposits</strong>
+        <div id="depositsList" style="margin-top:8px;">No deposits yet.</div>
+      </div>
+
+      <div class="card">
+        <strong>Live Chat With Client</strong>
+        <select id="chatClientSelect"></select>
+        <div id="adminChatLog" class="chat-log"></div>
+        <form style="display:flex;gap:8px;" onsubmit="sendAdminReply(event)">
+          <input id="adminReplyInput" type="text" required placeholder="Reply to selected client..." style="margin-top:0;flex:1;" />
+          <button class="btn primary" type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, collection, doc, updateDoc, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAGqzwXdaW4f3YZdpUeWXPREA3sOgVb-38",
+      authDomain: "stecoldltd-228fc.firebaseapp.com",
+      projectId: "stecoldltd-228fc",
+      storageBucket: "stecoldltd-228fc.firebasestorage.app",
+      messagingSenderId: "95431041832",
+      appId: "1:95431041832:web:7f28ffba181bb0788c261d",
+      measurementId: "G-KVCPJGW9XG"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const ADMIN_PIN = "2905";
+    let unlocked = false, lockTimer = null, accountsCache = [], messagesCache = [], initialNotifsDone = false;
+
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const fmt = n => "$" + (Number(n) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function beep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.frequency.value = 880;
+        osc.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => osc.stop(), 180);
+      } catch {}
+    }
+
+    window.togglePin = () => { const i = document.getElementById("pinInput"); i.type = i.type === "password" ? "text" : "password"; };
+
+    window.unlockAdmin = () => {
+      if (document.getElementById("pinInput").value === ADMIN_PIN) {
+        unlocked = true;
+        document.getElementById("pinGate").style.display = "none";
+        document.getElementById("adminPanel").style.display = "block";
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(lockAdmin, 5 * 60 * 1000);
+        startAdminStreams();
+      } else {
+        document.getElementById("pinErr").textContent = "Incorrect PIN.";
+      }
+    };
+
+    window.lockAdmin = () => {
+      unlocked = false;
+      clearTimeout(lockTimer);
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinGate").style.display = "block";
+      document.getElementById("adminPanel").style.display = "none";
+    };
+
+    function startAdminStreams() {
+      onSnapshot(collection(db, "accounts"), snap => {
+        accountsCache = snap.docs.map(d => d.data());
+        document.getElementById("accountsList").innerHTML = accountsCache.length
+          ? accountsCache.map(a => "<div class='row'><strong>" + esc(a.username) + "</strong> · " + esc(a.email) + " · <strong>" + fmt(a.balance) + "</strong></div>").join("")
+          : "No clients yet.";
+        const opts = accountsCache.map(a => "<option value='" + esc(a.usernameLower) + "'>" + esc(a.username) + " (" + fmt(a.balance) + ")</option>").join("");
+        document.getElementById("clientSelect").innerHTML = opts;
+        document.getElementById("chatClientSelect").innerHTML = opts;
+        renderAdminChat();
+      });
+
+      onSnapshot(collection(db, "deposits"), snap => {
+        const rows = snap.docs.map(d => d.data()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        document.getElementById("depositsList").innerHTML = rows.length
+          ? rows.map(d => "<div class='row'><strong>" + esc(d.username) + "</strong> · " + esc(d.method || "Deposit") + " · " + Number(d.amountNGN).toLocaleString() + " · " + esc(d.ref) + " · " + esc(d.at) + "</div>").join("")
+          : "No deposits yet.";
+      });
+
+      onSnapshot(collection(db, "notifications"), snap => {
+        const list = snap.docs.map(d => d.data()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        if (initialNotifsDone && snap.docChanges().some(c => c.type === "added")) {
+          const newest = snap.docChanges().find(c => c.type === "added")?.doc.data();
+          if (newest) {
+            const b = document.getElementById("notifBanner");
+            b.textContent = "NEW CLIENT SIGN-UP: " + newest.username + " (" + newest.email + ")";
+            b.style.display = "block";
+            beep();
+          }
+        }
+        initialNotifsDone = true;
+        document.getElementById("notifList").innerHTML = list.length
+          ? list.slice(0, 15).map(n => "<div class='row'>" + esc(n.text) + " · " + esc(n.email || "") + "</div>").join("")
+          : "No sign-up notifications yet.";
+      });
+
+      onSnapshot(collection(db, "messages"), snap => {
+        messagesCache = snap.docs.map(d => d.data()).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        renderAdminChat();
+      });
+    }
+
+    function renderAdminChat() {
+      if (!unlocked) return;
+      const target = document.getElementById("chatClientSelect").value;
+      const msgs = messagesCache.filter(m => m.usernameLower === target);
+      document.getElementById("adminChatLog").innerHTML = msgs.length
+        ? msgs.map(m => "<div class='row'><strong>" + esc(m.senderLabel) + "</strong>: " + esc(m.text) + "</div>").join("")
+        : "No messages for this client.";
+    }
+
+    document.addEventListener("change", e => { if (e.target.id === "chatClientSelect") renderAdminChat(); });
+
+    window.setExactBalance = async () => {
+      const key = document.getElementById("clientSelect").value;
+      const val = Number(document.getElementById("balInput").value);
+      if (!key || !Number.isFinite(val) || val < 0) return;
+      await updateDoc(doc(db, "accounts", key), { balance: Number(val.toFixed(2)) });
+      document.getElementById("balInput").value = "";
+    };
+
+    window.adjustBalance = async dir => {
+      const key = document.getElementById("clientSelect").value;
+      const delta = Number(document.getElementById("balInput").value);
+      const acc = accountsCache.find(a => a.usernameLower === key);
+      if (!acc || !Number.isFinite(delta) || delta <= 0) return;
+      const next = Math.max(0, Number(((Number(acc.balance) || 0) + dir * delta).toFixed(2)));
+      await updateDoc(doc(db, "accounts", key), { balance: next });
+      document.getElementById("balInput").value = "";
+    };
+
+    window.sendAdminReply = async e => {
+      e.preventDefault();
+      const key = document.getElementById("chatClientSelect").value;
+      const acc = accountsCache.find(a => a.usernameLower === key);
+      if (!acc) return;
+      const text = document.getElementById("adminReplyInput").value.trim();
+      await addDoc(collection(db, "messages"), {
+        username: acc.username, usernameLower: key,
+        sender: "admin", senderLabel: "STECOLD Admin", text, ts: Date.now()
+      });
+      document.getElementById("adminReplyInput").value = "";
+    };
+  </script>
+</body>
+</html>
