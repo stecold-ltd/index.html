@@ -8,9 +8,12 @@
     :root {
       --bg: #0B0D10;
       --panel: #12161D;
+      --panel-2: #171C25;
       --gold: #B08D57;
       --line: rgba(255,255,255,.12);
       --muted: rgba(255,255,255,.65);
+      --ok: #22c55e;
+      --bad: #ef4444;
     }
     * { box-sizing: border-box; }
     body {
@@ -18,16 +21,16 @@
       background: var(--bg);
       color: #F4F5F7;
       font-family: system-ui, -apple-system, sans-serif;
-      padding-bottom: 80px;
+      padding-bottom: 92px;
     }
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       background: rgba(11,13,16,.96);
       border-bottom: 1px solid var(--line);
     }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 14px 16px; }
+    .wrap { max-width: 940px; margin: 0 auto; padding: 14px 16px; }
     .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .brand { font-size: 19px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
     .brand span { color: var(--gold); font-size: 25px; }
@@ -49,10 +52,12 @@
       border-color: var(--gold);
       font-weight: 700;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .btn.ok { background: #15803d; border-color: #15803d; }
+    .btn.no { background: #b91c1c; border-color: #b91c1c; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
     .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
     .card.gold-border { border-color: rgba(176,141,87,.5); }
-    input, textarea {
+    input, select, textarea {
       width: 100%;
       background: #080A0D;
       color: #fff;
@@ -73,11 +78,13 @@
       gap: 10px;
       margin-top: 12px;
     }
+    .bar-bg { width: 100%; height: 6px; background: rgba(255,255,255,.1); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .bar-fill { height: 100%; background: var(--gold); }
     .loader {
       position: fixed;
       inset: 0;
-      z-index: 90;
-      background: rgba(11,13,16,.94);
+      z-index: 120;
+      background: rgba(11,13,16,.96);
       display: none;
       align-items: center;
       justify-content: center;
@@ -86,19 +93,33 @@
     }
     .loader.show { display: flex; }
     .spinner {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border: 3px solid rgba(176,141,87,.25);
       border-top-color: var(--gold);
       border-radius: 999px;
       animation: spin 1s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+    .chat-fab {
+      position: fixed;
+      right: 66px;
+      bottom: 14px;
+      z-index: 45;
+      border: 1px solid rgba(176,141,87,.5);
+      background: var(--panel-2);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .hidden-lock {
       position: fixed;
       right: 14px;
       bottom: 14px;
-      z-index: 40;
+      z-index: 45;
       width: 42px;
       height: 42px;
       border-radius: 999px;
@@ -110,20 +131,20 @@
       opacity: 0;
     }
     .hidden-lock:focus, .hidden-lock.open { opacity: .95; }
-    .modal {
+    .modal, .drawer {
       position: fixed;
       inset: 0;
-      z-index: 70;
+      z-index: 90;
       background: rgba(0,0,0,.84);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
-    .modal.show { display: flex; }
+    .modal.show, .drawer.show { display: flex; }
     .box {
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       max-height: 88vh;
       overflow: auto;
       background: var(--panel);
@@ -131,6 +152,17 @@
       border-radius: 14px;
       padding: 18px;
     }
+    .chat-log {
+      max-height: 280px;
+      overflow: auto;
+      background: #090C10;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .msg { padding: 8px 10px; border-radius: 8px; margin-bottom: 8px; font-size: 13px; background: rgba(255,255,255,.06); }
+    .msg.admin { border-left: 3px solid var(--gold); background: rgba(176,141,87,.12); }
     .item { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; font-size: 13px; }
     .item:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
     a { color: var(--gold); }
@@ -140,7 +172,7 @@
   <div id="loader" class="loader">
     <div class="spinner"></div>
     <div class="brand">STEC<span>O</span>LD LTD</div>
-    <div id="loaderText" class="muted">Processing...</div>
+    <div id="loaderText" class="muted">Loading...</div>
   </div>
 
   <header>
@@ -150,7 +182,7 @@
         <div class="muted">Est. 2 October 1982 · United Kingdom · stecoldltd@gmail.com</div>
       </div>
       <div style="text-align:right;">
-        <div id="hdrUser" class="muted">Guest</div>
+        <div id="hdrUser" class="muted"></div>
         <div id="hdrBalance" class="gold">$0.00 USD</div>
       </div>
     </div>
@@ -165,6 +197,7 @@
     <div class="tabs">
       <button class="btn active" data-tab="auth" onclick="setTab('auth')">Account</button>
       <button class="btn" data-tab="portal" onclick="setTab('portal')">Portal</button>
+      <button class="btn" data-tab="assets" onclick="setTab('assets')">Assets</button>
       <button class="btn" data-tab="deposit" onclick="openDepositWithLoader()">Deposit (NGN)</button>
       <button class="btn" data-tab="withdraw" onclick="setTab('withdraw')">Withdraw</button>
     </div>
@@ -179,11 +212,11 @@
         </form>
 
         <form class="card" onsubmit="handleSignUp(event)">
-          <div class="gold" style="font-size:15px;margin-bottom:6px;">Create Account (Sign Up)</div>
+          <div class="gold" style="font-size:15px;margin-bottom:6px;">Sign Up</div>
           <label class="muted">Username<input id="regUser" type="text" required placeholder="Choose username" /></label>
           <label class="muted">Email<input id="regEmail" type="email" required placeholder="client@example.com" /></label>
           <label class="muted">Passcode<input id="regPass" type="password" required placeholder="Create passcode" /></label>
-          <button class="btn gold-btn" style="width:100%;margin-top:12px;" type="submit">Sign Up</button>
+          <button class="btn gold-btn" style="width:100%;margin-top:12px;" type="submit">Create Account</button>
         </form>
       </div>
     </section>
@@ -196,17 +229,24 @@
           <div id="portalEmail" class="muted"></div>
         </div>
         <div class="card gold-border">
-          <div class="muted">Account Balance</div>
+          <div class="muted">Live Balance</div>
           <div id="portalBalance" class="gold" style="font-size:18px;margin-top:4px;">$0.00 USD</div>
-          <div class="muted">Starts at $0.00 USD</div>
+          <div class="muted">Synced with Admin Ledger</div>
         </div>
       </div>
       <div class="card" style="margin-top:12px;">
         <div class="row">
-          <div class="gold">Account Activity</div>
+          <div class="gold">Transactions & Activity</div>
           <button class="btn" type="button" style="padding:5px 10px;font-size:12px;" onclick="signOutClient()">Sign Out</button>
         </div>
-        <div id="clientActivity" class="muted" style="margin-top:8px;">Sign in or sign up to view your account activity.</div>
+        <div id="clientLedger" class="muted" style="margin-top:8px;">Sign in or sign up to view activity.</div>
+      </div>
+    </section>
+
+    <section id="tab-assets" style="display:none;">
+      <div class="grid" id="assetsGrid"></div>
+      <div class="card" style="margin-top:12px;">
+        <div class="muted">Portfolio asset allocation is read-only; balances are credited by the administrator.</div>
       </div>
     </section>
 
@@ -222,11 +262,11 @@
             <span id="copyStatus" class="muted" style="margin-left:8px;"></span>
           </div>
           <div class="muted" style="margin-top:12px;">
-            Send payment screenshots on Telegram to <a href="https://t.me/atalie_sterling" target="_blank" rel="noreferrer">@atalie_sterling</a>.
+            Send screenshots on Telegram to <a href="https://t.me/atalie_sterling" target="_blank" rel="noreferrer">@atalie_sterling</a>.
           </div>
         </div>
         <form class="card" onsubmit="submitDeposit(event)">
-          <div class="gold" style="font-size:15px;margin-bottom:6px;">Log Deposit Reference</div>
+          <div class="gold" style="font-size:15px;margin-bottom:6px;">Log Deposit</div>
           <label class="muted">Amount (NGN)<input id="depAmt" type="number" min="1" step="any" required /></label>
           <label class="muted">Transfer Reference<input id="depRef" type="text" placeholder="Optional" /></label>
           <button class="btn gold-btn" style="width:100%;margin-top:12px;" type="submit">Submit Deposit</button>
@@ -239,13 +279,31 @@
         <div class="gold" style="font-size:15px;margin-bottom:6px;">Request Withdrawal</div>
         <div id="wdAvail" class="muted">Available: $0.00 USD</div>
         <label class="muted">Amount (USD)<input id="wdAmt" type="number" min="1" step="any" required /></label>
-        <label class="muted">Payout Details<input id="wdDest" type="text" required placeholder="Bank or wallet details" /></label>
+        <label class="muted">Destination<input id="wdDest" type="text" required placeholder="Bank or wallet details" /></label>
         <button class="btn gold-btn" style="width:100%;margin-top:12px;" type="submit">Submit Withdrawal</button>
       </form>
     </section>
   </main>
 
-  <button id="adminLock" class="hidden-lock" type="button" aria-label="Admin Access" onclick="openAdmin()">&#128274;</button>
+  <button class="chat-fab" type="button" onclick="openChatWithLoader()">Live Chat</button>
+  <button id="adminLock" class="hidden-lock" type="button" aria-label="Admin Portal" onclick="openAdmin()">&#128274;</button>
+
+  <div id="chatDrawer" class="drawer">
+    <div class="box">
+      <div class="row" style="border-bottom:1px solid var(--line);padding-bottom:10px;">
+        <div class="gold">STECOLD LTD — Live Support Desk</div>
+        <button class="btn" type="button" style="padding:5px 10px;font-size:12px;" onclick="closeChat()">Close</button>
+      </div>
+      <div class="muted" style="margin-top:8px;">
+        Urgent receipt proof: <a href="https://t.me/atalie_sterling" target="_blank" rel="noreferrer">@atalie_sterling</a>
+      </div>
+      <div id="chatLog" class="chat-log"></div>
+      <form class="row" onsubmit="sendClientChat(event)">
+        <input id="chatInput" type="text" required placeholder="Type message for STECOLD support..." style="flex:1;margin-top:0;" />
+        <button class="btn gold-btn" type="submit">Send</button>
+      </form>
+    </div>
+  </div>
 
   <div id="adminModal" class="modal">
     <div class="box">
@@ -263,41 +321,80 @@
           <button class="btn" type="button" onclick="togglePin()">Show / Hide</button>
           <button class="btn gold-btn" type="button" onclick="unlockAdmin()">Unlock</button>
         </div>
-        <div id="pinErr" class="muted" style="color:#f87171;margin-top:8px;"></div>
+        <div id="pinErr" class="muted" style="color:var(--bad);margin-top:8px;"></div>
       </div>
 
       <div id="adminBody" style="display:none;margin-top:14px;">
         <div class="card">
-          <div class="gold" style="margin-bottom:8px;">Registered Accounts</div>
-          <div id="adminAccounts" class="muted">No client accounts registered yet.</div>
-        </div>
-        <div class="card" style="margin-top:12px;">
-          <div class="gold" style="margin-bottom:8px;">Adjust Client Balance (USD)</div>
-          <div class="grid">
-            <input id="adjUser" type="text" placeholder="Exact client username" style="margin-top:0;" />
-            <input id="adjAmt" type="number" step="any" placeholder="Amount USD (e.g. 500)" style="margin-top:0;" />
-            <button class="btn gold-btn" type="button" onclick="setClientBalance()">Save Balance</button>
+          <div class="gold" style="margin-bottom:8px;">Client Balances & Accounts</div>
+          <div id="adminAccounts" class="muted">No client accounts yet.</div>
+          <div class="grid" style="margin-top:12px;">
+            <select id="adminUserSelect" style="margin-top:0;"></select>
+            <input id="adminBalValue" type="number" step="any" placeholder="Exact USD balance (e.g. 1200)" style="margin-top:0;" />
+            <div class="row" style="gap:6px;">
+              <button class="btn gold-btn" type="button" onclick="setExactBalance()">Set Exact</button>
+              <button class="btn ok" type="button" onclick="deltaBalance(1)">+ Add</button>
+              <button class="btn no" type="button" onclick="deltaBalance(-1)">- Deduct</button>
+            </div>
           </div>
         </div>
+
         <div class="card" style="margin-top:12px;">
-          <div class="gold" style="margin-bottom:8px;">Deposits & Withdrawals</div>
+          <div class="gold" style="margin-bottom:8px;">Deposits & Withdrawals Queue</div>
           <div id="adminLedger" class="muted">No transactions yet.</div>
+        </div>
+
+        <div class="card" style="margin-top:12px;">
+          <div class="gold" style="margin-bottom:8px;">Live Chat Replies</div>
+          <div id="adminChatLog" class="chat-log"></div>
+          <form class="row" onsubmit="sendAdminChat(event)">
+            <input id="adminChatInput" type="text" required placeholder="Reply to client..." style="flex:1;margin-top:0;" />
+            <button class="btn gold-btn" type="submit">Reply</button>
+          </form>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const KEY = "stecold_custom_v1";
-    let db = { accounts: [], activeUsername: "", ledger: [] };
+    const KEY = "stecold_sync_v1";
+    const ASSETS = [
+      { sym: "BTC", name: "Bitcoin", price: "$89,420.50", alloc: 45 },
+      { sym: "ETH", name: "Ethereum", price: "$3,315.80", alloc: 25 },
+      { sym: "SOL", name: "Solana", price: "$214.25", alloc: 15 },
+      { sym: "BNB", name: "BNB", price: "$642.10", alloc: 10 },
+      { sym: "XRP", name: "Ripple", price: "$1.42", alloc: 5 }
+    ];
+
+    let db = { accounts: [], activeUsername: "", ledger: [], messages: [] };
     let adminUnlocked = false, lockTimer = null;
 
-    try {
-      const raw = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (raw && Array.isArray(raw.accounts)) db = raw;
-    } catch {}
+    function loadDB() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (raw && Array.isArray(raw.accounts)) {
+          db = {
+            accounts: raw.accounts,
+            activeUsername: String(raw.activeUsername || ""),
+            ledger: Array.isArray(raw.ledger) ? raw.ledger : [],
+            messages: Array.isArray(raw.messages) ? raw.messages : []
+          };
+        }
+      } catch {}
+    }
 
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch {} }
+    function saveAndSync() {
+      try { localStorage.setItem(KEY, JSON.stringify(db)); } catch {}
+      render();
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === KEY) {
+        loadDB();
+        render();
+      }
+    });
+
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
@@ -325,15 +422,23 @@
     }
 
     function setTab(name) {
-      ["auth", "portal", "deposit", "withdraw"].forEach(t => {
+      ["auth", "portal", "assets", "deposit", "withdraw"].forEach(t => {
         document.getElementById("tab-" + t).style.display = t === name ? "block" : "none";
         document.querySelector('[data-tab="' + t + '"]').classList.toggle("active", t === name);
       });
     }
 
     function openDepositWithLoader() {
-      runLoader("Loading NGN deposit desk...", () => setTab("deposit"));
+      runLoader("Loading NGN deposit instructions...", () => setTab("deposit"));
     }
+
+    function openChatWithLoader() {
+      runLoader("Connecting to STECOLD Live Chat...", () => {
+        document.getElementById("chatDrawer").classList.add("show");
+        render();
+      });
+    }
+    function closeChat() { document.getElementById("chatDrawer").classList.remove("show"); }
 
     function handleSignUp(e) {
       e.preventDefault();
@@ -345,11 +450,10 @@
         showNotice("Username already exists.");
         return;
       }
-      runLoader("Creating your account...", () => {
+      runLoader("Creating client account...", () => {
         db.accounts.push({ username, email, pass, balance: 0 });
         db.activeUsername = username;
-        save();
-        render();
+        saveAndSync();
         setTab("portal");
         e.target.reset();
         showNotice("Account created for " + username + ".");
@@ -365,10 +469,9 @@
         showNotice("Invalid username or passcode.");
         return;
       }
-      runLoader("Signing in...", () => {
+      runLoader("Signing into portal...", () => {
         db.activeUsername = found.username;
-        save();
-        render();
+        saveAndSync();
         setTab("portal");
         e.target.reset();
       });
@@ -376,8 +479,7 @@
 
     function signOutClient() {
       db.activeUsername = "";
-      save();
-      render();
+      saveAndSync();
       setTab("auth");
     }
 
@@ -392,25 +494,46 @@
     function submitDeposit(e) {
       e.preventDefault();
       const acc = activeAccount();
-      if (!acc) { showNotice("Please sign in or sign up first."); setTab("auth"); return; }
+      if (!acc) { showNotice("Sign in or sign up first."); setTab("auth"); return; }
       const amt = Number(document.getElementById("depAmt").value);
       const ref = document.getElementById("depRef").value.trim() || "Manual Transfer";
       if (!Number.isFinite(amt) || amt <= 0) return;
-      db.ledger.unshift({ username: acc.username, type: "Deposit", detail: "₦" + amt.toLocaleString() + " (" + ref + ")", status: "Pending" });
-      save(); render(); e.target.reset();
-      showNotice("Deposit logged. Send screenshot on Telegram to @atalie_sterling.");
+      db.ledger.unshift({ id: "l" + Date.now(), username: acc.username, type: "Deposit", detail: "₦" + amt.toLocaleString() + " (" + ref + ")", status: "Pending" });
+      saveAndSync();
+      e.target.reset();
+      showNotice("Deposit logged. Send receipt screenshot to @atalie_sterling on Telegram.");
     }
 
     function submitWithdraw(e) {
       e.preventDefault();
       const acc = activeAccount();
-      if (!acc) { showNotice("Please sign in or sign up first."); setTab("auth"); return; }
+      if (!acc) { showNotice("Sign in or sign up first."); setTab("auth"); return; }
       const amt = Number(document.getElementById("wdAmt").value);
       const dest = document.getElementById("wdDest").value.trim();
       if (!Number.isFinite(amt) || amt <= 0 || amt > acc.balance) { showNotice("Insufficient balance."); return; }
-      db.ledger.unshift({ username: acc.username, type: "Withdrawal", detail: fmt(amt) + " -> " + dest, status: "Pending" });
-      save(); render(); e.target.reset();
-      showNotice("Withdrawal request submitted.");
+      db.ledger.unshift({ id: "l" + Date.now(), username: acc.username, type: "Withdrawal", detail: fmt(amt) + " -> " + dest, amountUSD: amt, status: "Pending" });
+      saveAndSync();
+      e.target.reset();
+      showNotice("Withdrawal submitted for admin review.");
+    }
+
+    function sendClientChat(e) {
+      e.preventDefault();
+      const acc = activeAccount();
+      const text = document.getElementById("chatInput").value.trim();
+      if (!text) return;
+      db.messages.push({ sender: acc ? acc.username : "Guest", role: "client", text, at: new Date().toLocaleTimeString() });
+      document.getElementById("chatInput").value = "";
+      saveAndSync();
+    }
+
+    function sendAdminChat(e) {
+      e.preventDefault();
+      const text = document.getElementById("adminChatInput").value.trim();
+      if (!text) return;
+      db.messages.push({ sender: "STECOLD Admin", role: "admin", text, at: new Date().toLocaleTimeString() });
+      document.getElementById("adminChatInput").value = "";
+      saveAndSync();
     }
 
     function openAdmin() { document.getElementById("pinErr").textContent = ""; document.getElementById("adminModal").classList.add("show"); }
@@ -442,44 +565,100 @@
       document.getElementById("adminLock").classList.remove("open");
     }
 
-    function setClientBalance() {
-      const u = document.getElementById("adjUser").value.trim();
-      const val = Number(document.getElementById("adjAmt").value);
-      const acc = db.accounts.find(a => a.username === u);
-      if (!acc || !Number.isFinite(val) || val < 0) { showNotice("Enter an exact existing username and valid amount."); return; }
-      acc.balance = val;
-      save(); render();
-      showNotice("Updated " + u + " balance to " + fmt(val) + ".");
+    function targetAdminAccount() {
+      const sel = document.getElementById("adminUserSelect").value;
+      return db.accounts.find(a => a.username === sel) || null;
+    }
+
+    function setExactBalance() {
+      const acc = targetAdminAccount();
+      const val = Number(document.getElementById("adminBalValue").value);
+      if (!acc || !Number.isFinite(val) || val < 0) { showNotice("Select an account and enter a valid USD balance."); return; }
+      acc.balance = Number(val.toFixed(2));
+      document.getElementById("adminBalValue").value = "";
+      saveAndSync();
+      showNotice("Set " + acc.username + " balance to " + fmt(acc.balance) + ".");
+    }
+
+    function deltaBalance(dir) {
+      const acc = targetAdminAccount();
+      const val = Number(document.getElementById("adminBalValue").value);
+      if (!acc || !Number.isFinite(val) || val <= 0) { showNotice("Select an account and enter a positive USD amount."); return; }
+      acc.balance = Math.max(0, Number((acc.balance + dir * val).toFixed(2)));
+      document.getElementById("adminBalValue").value = "";
+      saveAndSync();
+      showNotice("Updated " + acc.username + " balance to " + fmt(acc.balance) + ".");
+    }
+
+    function decideLedger(id, decision) {
+      const item = db.ledger.find(x => x.id === id);
+      if (!item || item.status !== "Pending") return;
+      const acc = db.accounts.find(a => a.username === item.username);
+      if (decision === "Approved" && item.type === "Withdrawal" && acc) {
+        if (acc.balance < (item.amountUSD || 0)) { showNotice("Insufficient client balance."); return; }
+        acc.balance = Math.max(0, Number((acc.balance - item.amountUSD).toFixed(2)));
+      }
+      item.status = decision;
+      saveAndSync();
+      showNotice(decision + " " + item.type + " for " + item.username + ".");
     }
 
     function render() {
       const acc = activeAccount();
+      const liveBal = acc ? acc.balance : 0;
+
       document.getElementById("hdrUser").textContent = acc ? acc.username : "";
-      document.getElementById("hdrBalance").textContent = fmt(acc ? acc.balance : 0);
+      document.getElementById("hdrBalance").textContent = fmt(liveBal);
       document.getElementById("portalUser").textContent = acc ? acc.username : "";
-      document.getElementById("portalEmail").textContent = acc ? acc.email : "Not signed in";
-      document.getElementById("portalBalance").textContent = fmt(acc ? acc.balance : 0);
-      document.getElementById("wdAvail").textContent = "Available: " + fmt(acc ? acc.balance : 0);
+      document.getElementById("portalEmail").textContent = acc ? acc.email : "";
+      document.getElementById("portalBalance").textContent = fmt(liveBal);
+      document.getElementById("wdAvail").textContent = "Available: " + fmt(liveBal);
+
+      document.getElementById("assetsGrid").innerHTML = ASSETS.map(a =>
+        '<div class="card"><div class="row"><strong>' + esc(a.sym) + '</strong><span class="gold">' + esc(a.alloc) + '%</span></div>' +
+        '<div class="muted">' + esc(a.name) + '</div>' +
+        '<div style="font-size:16px;font-weight:700;margin-top:8px;">' + esc(a.price) + '</div>' +
+        '<div class="bar-bg"><div class="bar-fill" style="width:' + a.alloc + '%"></div></div></div>'
+      ).join("");
 
       if (!acc) {
-        document.getElementById("clientActivity").textContent = "Sign in or sign up to view your account activity.";
+        document.getElementById("clientLedger").textContent = "Sign in or sign up to view activity.";
       } else {
         const mine = db.ledger.filter(x => x.username === acc.username);
-        document.getElementById("clientActivity").innerHTML = mine.length
-          ? mine.map(x => '<div class="item"><strong>' + esc(x.type) + '</strong> · ' + esc(x.detail) + ' — ' + esc(x.status) + '</div>').join("")
+        document.getElementById("clientLedger").innerHTML = mine.length
+          ? mine.map(x => '<div class="item"><strong>' + esc(x.type) + '</strong> · ' + esc(x.detail) + ' — <strong>' + esc(x.status) + '</strong></div>').join("")
           : "No transactions yet.";
       }
+
+      const msgHtml = db.messages.length
+        ? db.messages.map(m => '<div class="msg ' + (m.role === "admin" ? "admin" : "") + '"><strong>' + esc(m.sender) + '</strong> <span class="muted">' + esc(m.at) + '</span><div>' + esc(m.text) + '</div></div>').join("")
+        : '<div class="muted">No messages yet.</div>';
+      document.getElementById("chatLog").innerHTML = msgHtml;
 
       if (adminUnlocked) {
         document.getElementById("adminAccounts").innerHTML = db.accounts.length
           ? db.accounts.map(a => '<div class="item"><strong>' + esc(a.username) + '</strong> · ' + esc(a.email) + ' · <span class="gold">' + fmt(a.balance) + '</span></div>').join("")
-          : "No client accounts registered yet.";
+          : "No client accounts yet.";
+
+        const prevSel = document.getElementById("adminUserSelect").value;
+        document.getElementById("adminUserSelect").innerHTML = db.accounts
+          .map(a => '<option value="' + esc(a.username) + '"' + (a.username === prevSel ? ' selected' : '') + '>' + esc(a.username) + ' (' + fmt(a.balance) + ')</option>')
+          .join("");
+
         document.getElementById("adminLedger").innerHTML = db.ledger.length
-          ? db.ledger.map(x => '<div class="item"><strong>' + esc(x.username) + '</strong> · ' + esc(x.type) + ' · ' + esc(x.detail) + ' (' + esc(x.status) + ')</div>').join("")
+          ? db.ledger.map(x => {
+              const actions = x.status === "Pending"
+                ? '<span><button class="btn ok" type="button" style="padding:4px 8px;font-size:12px;" onclick="decideLedger(\'' + esc(x.id) + '\',\'Approved\')">Approve</button> <button class="btn no" type="button" style="padding:4px 8px;font-size:12px;" onclick="decideLedger(\'' + esc(x.id) + '\',\'Rejected\')">Reject</button></span>'
+                : '<strong>' + esc(x.status) + '</strong>';
+              return '<div class="item row"><span><strong>' + esc(x.username) + '</strong> · ' + esc(x.type) + ' · ' + esc(x.detail) + '</span>' + actions + '</div>';
+            }).join("")
           : "No transactions yet.";
+
+        document.getElementById("adminChatLog").innerHTML = msgHtml;
       }
     }
 
+    loadDB();
     render();
   </script>
 </body>
