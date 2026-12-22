@@ -188,10 +188,17 @@
           </div>
         </div>
 
+        <div class="card" style="display:flex; gap:6px; flex-wrap:wrap; padding:8px;">
+          <button class="btn btn-gold" data-quick="assets" type="button">Invest</button>
+          <button class="btn btn-dark" data-quick="deposit" type="button">Deposit</button>
+          <button class="btn btn-dark" data-quick="withdraw" type="button">Withdraw</button>
+          <button class="btn btn-dark" data-quick="chat" type="button">Live Chat</button>
+        </div>
+
         <div class="card">
           <strong style="font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em;">Assets Possessed (Wallet Holdings)</strong>
           <div id="holdings-grid" class="holdings-grid">
-            <div class="status-note">No invested assets yet. Deposit funds, then open Assets (220+) to invest.</div>
+            <div class="status-note">No invested assets yet. Deposit funds, then tap Invest to allocate.</div>
           </div>
         </div>
 
@@ -466,7 +473,7 @@
       const entries = Object.entries(state.holdings || {}).filter(([, amt]) => Number(amt) > 0);
       const grid = document.getElementById("holdings-grid");
       if (!entries.length) {
-        grid.innerHTML = `<div class="status-note">No invested assets yet. Deposit funds, then open Assets (220+) to invest.</div>`;
+        grid.innerHTML = `<div class="status-note">No invested assets yet. Deposit funds, then tap Invest to allocate.</div>`;
       } else {
         grid.innerHTML = entries.map(([sym, amt]) => {
           const a = assetMap[sym] || { name: sym, pct: 0 };
@@ -510,14 +517,19 @@
               <strong>${fmtUSD(a.price)}</strong>
               <span class="delta ${a.pct >= 0 ? "up" : "down"}">${fmtPct(a.pct)}</span>
             </div>
-            <svg class="spark" onclick="openAssetModal('${a.sym}')" viewBox="0 0 220 48" preserveAspectRatio="none">
+            <svg class="spark" data-modal="${a.sym}" viewBox="0 0 220 48" preserveAspectRatio="none">
               <polyline fill="none" stroke="${a.pct >= 0 ? "#15803d" : "#a81c1c"}" stroke-width="2" points="${polylinePts(a.series, 220, 48)}" />
             </svg>
           </div>
-          <button class="btn btn-dark" onclick="openAssetModal('${a.sym}')" type="button">Invest ${a.sym}</button>
+          <button class="btn btn-dark" data-modal="${a.sym}" type="button">Invest ${a.sym}</button>
         </div>
       `).join("");
     }
+
+    document.getElementById("assets-grid").addEventListener("click", (e) => {
+      const target = e.target.closest("[data-modal]");
+      if (target) openAssetModal(target.dataset.modal);
+    });
 
     document.getElementById("asset-search").addEventListener("input", () => { state.assetPage = 1; renderAssetsGrid(); });
     document.getElementById("asset-cat").addEventListener("change", () => { state.assetPage = 1; renderAssetsGrid(); });
@@ -556,15 +568,17 @@
       document.getElementById("modal-avail-bal").textContent = `Available base balance: ${fmtUSD(state.baseBalance)}`;
     }
 
-    window.openAssetModal = (sym) => {
+    function openAssetModal(sym) {
       const a = assetMap[sym];
+      if (!a) return;
       state.modalSym = sym;
       document.getElementById("invest-min-label").textContent = `Investment Amount (USD) — Minimum $${a.minInvest}`;
       document.getElementById("invest-amount").value = a.minInvest;
       document.getElementById("invest-err").textContent = "";
       updateModalChart();
       document.getElementById("modal-backdrop").classList.remove("hidden");
-    };
+    }
+    window.openAssetModal = openAssetModal;
     document.getElementById("modal-close").onclick = () => { state.modalSym = null; document.getElementById("modal-backdrop").classList.add("hidden"); };
 
     document.getElementById("confirm-invest-btn").onclick = async () => {
@@ -701,6 +715,14 @@
       btn.addEventListener("click", async () => {
         await showLoader(`Opening ${btn.dataset.page}...`, 3000);
         switchTab(btn.dataset.page);
+      });
+    });
+
+    document.querySelectorAll("[data-quick]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const page = btn.dataset.quick;
+        await showLoader(`Opening ${page}...`, 3000);
+        switchTab(page);
       });
     });
 
