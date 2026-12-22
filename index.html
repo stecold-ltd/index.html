@@ -5,92 +5,388 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>STECOLD LTD</title>
   <style>
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:#0B0D10; color:#fff; }
-    .wrap { max-width:640px; margin:0 auto; padding:24px; }
-    .hdr { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,.12); padding-bottom:14px; }
-    .brand { letter-spacing:.22em; font-weight:700; font-size:20px; }
-    .brand span { color:#B08D57; font-size:24px; }
-    .tabs { display:flex; gap:8px; margin:18px 0; }
-    .btn { border:0; border-radius:6px; padding:10px 14px; font-size:14px; cursor:pointer; background:rgba(255,255,255,.12); color:#fff; }
-    .btn.active { background:#B08D57; color:#000; font-weight:700; }
-    .card { border:1px solid rgba(176,141,87,.4); background:rgba(255,255,255,.03); border-radius:12px; padding:18px; }
-    .muted { color:rgba(255,255,255,.7); font-size:13px; }
-    a { color:#B08D57; }
-    .padlock { position:fixed; right:16px; bottom:16px; width:38px; height:38px; border-radius:999px; border:1px solid rgba(255,255,255,.2); background:#14181F; color:#fff; opacity:0; }
-    .padlock:focus, .padlock:hover, .padlock.open { opacity:.9; }
-    .modal { position:fixed; inset:0; background:rgba(0,0,0,.78); display:none; align-items:center; justify-content:center; padding:16px; }
+    :root { --bg:#0B0D10; --card:#12161D; --gold:#B08D57; --line:rgba(255,255,255,.12); --muted:rgba(255,255,255,.65); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:#F4F5F7; font-family:system-ui,-apple-system,sans-serif; padding-bottom:84px; }
+    header { position:sticky; top:0; z-index:20; background:rgba(11,13,16,.96); border-bottom:1px solid var(--line); }
+    .wrap { max-width:920px; margin:0 auto; padding:14px 16px; }
+    .row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { font-size:19px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+    .brand span { color:var(--gold); font-size:24px; }
+    .muted { color:var(--muted); font-size:12px; }
+    .gold { color:var(--gold); font-weight:600; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
+    .btn { border:1px solid var(--line); background:rgba(255,255,255,.07); color:#fff; border-radius:8px; padding:9px 13px; font-size:13px; cursor:pointer; }
+    .btn.active, .btn.gold-btn { background:var(--gold); color:#0B0D10; border-color:var(--gold); font-weight:700; }
+    .btn.ok { background:#15803d; border-color:#15803d; }
+    .btn.no { background:#b91c1c; border-color:#b91c1c; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .card.gold-border { border-color:rgba(176,141,87,.5); }
+    input, select, textarea { width:100%; background:#080A0D; color:#fff; border:1px solid var(--line); border-radius:8px; padding:10px; font-size:14px; margin-top:6px; }
+    .notice { background:rgba(176,141,87,.14); border:1px solid rgba(176,141,87,.45); border-radius:10px; padding:10px 14px; font-size:13px; display:flex; justify-content:space-between; gap:10px; margin-top:12px; }
+    .lock-btn { position:fixed; right:16px; bottom:16px; z-index:40; width:44px; height:44px; border-radius:999px; border:1px solid rgba(176,141,87,.6); background:var(--card); color:var(--gold); font-size:17px; cursor:pointer; opacity:.2; }
+    .lock-btn:hover, .lock-btn:focus, .lock-btn.open { opacity:1; }
+    .modal { position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.82); display:none; align-items:center; justify-content:center; padding:16px; }
     .modal.show { display:flex; }
-    .box { width:100%; max-width:340px; background:#11151C; border:1px solid rgba(255,255,255,.18); border-radius:12px; padding:18px; }
-    input { width:100%; box-sizing:border-box; padding:10px; border-radius:6px; border:1px solid rgba(255,255,255,.2); background:#000; color:#fff; margin:10px 0; }
+    .box { width:100%; max-width:660px; max-height:88vh; overflow:auto; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+    .item { border-top:1px solid var(--line); padding-top:8px; margin-top:8px; font-size:13px; }
+    .item:first-child { border-top:0; padding-top:0; margin-top:0; }
+    a { color:var(--gold); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="hdr">
-      <div class="brand">STEC<span>O</span>LD LTD</div>
-      <div class="muted">Est. 2 Oct 1982 · UK</div>
+  <header>
+    <div class="wrap row">
+      <div>
+        <div class="brand">STEC<span>O</span>LD LTD</div>
+        <div class="muted">Est. 2 October 1982 · United Kingdom · stecoldltd@gmail.com</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="muted">Active Balance</div>
+        <div id="hdrBalance" class="gold">$0.00 USD</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="noticeBox" class="notice" style="display:none;">
+      <span id="noticeText"></span>
+      <button class="btn" style="padding:4px 9px;font-size:12px;" onclick="hideNotice()">OK</button>
     </div>
 
     <div class="tabs">
-      <button id="t-over" class="btn active" onclick="showTab('over')">Overview</button>
-      <button id="t-dep" class="btn" onclick="showTab('dep')">Deposit (NGN)</button>
+      <button class="btn active" data-tab="overview" onclick="setTab('overview')">Overview</button>
+      <button class="btn" data-tab="markets" onclick="setTab('markets')">Markets</button>
+      <button class="btn" data-tab="deposit" onclick="setTab('deposit')">Deposit (NGN)</button>
+      <button class="btn" data-tab="withdraw" onclick="setTab('withdraw')">Withdraw</button>
+      <button class="btn" data-tab="activity" onclick="setTab('activity')">Activity</button>
     </div>
 
-    <div id="p-over" class="card">
-      <h1 style="margin:0 0 8px;font-size:18px;">STECOLD LTD Portal</h1>
-      <p class="muted">Contact: stecoldltd@gmail.com</p>
-    </div>
-
-    <div id="p-dep" class="card" style="display:none;">
-      <h2 style="margin:0 0 10px;font-size:16px;color:#B08D57;">NGN Deposit Instructions</h2>
-      <p><strong>Account Name:</strong> Queen Oko</p>
-      <p><strong>Account Number:</strong> 9850324487</p>
-      <p><strong>Bank:</strong> Nombank MFB</p>
-      <button class="btn" onclick="copyAcc()">Copy Account Number</button>
-      <span id="copied" class="muted" style="margin-left:8px;"></span>
-      <p class="muted" style="margin-top:12px;">
-        Send payment receipt screenshots on Telegram to <a href="https://t.me/atalie_sterling" target="_blank" rel="noreferrer">@atalie_sterling</a>.
-      </p>
-    </div>
-  </div>
-
-  <button id="lockBtn" class="padlock" aria-label="Admin" onclick="openModal()">PIN</button>
-
-  <div id="modal" class="modal">
-    <div class="box">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong style="color:#B08D57;">Admin Access</strong>
-        <button class="btn" style="padding:4px 8px;font-size:12px;" onclick="closeModal()">Close</button>
+    <section id="tab-overview">
+      <div class="grid">
+        <div class="card">
+          <div class="muted">Client Profile</div>
+          <div id="clientName" style="font-size:17px;font-weight:700;margin-top:4px;">Nwoko Chidubem</div>
+          <div class="muted">Verified</div>
+        </div>
+        <div class="card gold-border">
+          <div class="muted">Portfolio Balance</div>
+          <div id="overviewBalance" class="gold" style="font-size:17px;margin-top:4px;">$0.00 USD</div>
+          <div class="muted">Audited Ledger</div>
+        </div>
+        <div class="card">
+          <div class="muted">Telegram Receipt Desk</div>
+          <div style="margin-top:4px;"><a href="https://t.me/atalie_sterling" target="_blank" rel="noreferrer">@atalie_sterling</a></div>
+          <div class="muted">Payment Screenshots</div>
+        </div>
       </div>
-      <input id="pin" type="password" placeholder="Enter PIN" />
-      <button class="btn active" style="width:100%;" onclick="checkPin()">Unlock</button>
-      <div id="msg" class="muted" style="margin-top:8px;"></div>
+      <div class="card" style="margin-top:12px;">
+        <div class="gold" style="margin-bottom:8px;">Announcements</div>
+        <div id="announcementsList"></div>
+      </div>
+    </section>
+
+    <section id="tab-markets" style="display:none;">
+      <div class="grid" id="marketCards"></div>
+      <div class="card" style="margin-top:12px;">
+        <div class="muted">Read-only reference market view (BTC, ETH, SOL, BNB, XRP).</div>
+      </div>
+    </section>
+
+    <section id="tab-deposit" style="display:none;">
+      <div class="grid">
+        <div class="card gold-border">
+          <div class="gold" style="font-size:16px;margin-bottom:8px;">NGN Deposit Instructions</div>
+          <div class="item"><strong>Currency:</strong> NGN (Nigerian Naira)</div>
+          <div class="item"><strong>Account Name:</strong> Queen Oko</div>
+          <div class="item"><strong>Account Number:</strong> 9850324487</div>
+          <div class="item"><strong>Bank:</strong> Nombank MFB</div>
+          <div style="margin-top:12px;">
+            <button class="btn" type="button" onclick="copyAcc()">Copy Account Number</button>
+            <span id="copyStatus" class="muted" style="margin-left:8px;"></span>
+          </div>
+          <div class="muted" style="margin-top:12px;">
+            Send payment receipt screenshots on Telegram to <a href="https://t.me/atalie_sterling" target="_blank" rel="noreferrer">@atalie_sterling</a>.
+          </div>
+        </div>
+        <form class="card" onsubmit="logDeposit(event)">
+          <div class="gold" style="font-size:15px;margin-bottom:6px;">Log Transfer Reference</div>
+          <label class="muted">Amount (NGN)<input id="depAmt" type="number" min="1" step="any" required /></label>
+          <label class="muted">Sender / Bank Ref<input id="depRef" type="text" placeholder="Optional" /></label>
+          <button class="btn gold-btn" style="width:100%;margin-top:12px;" type="submit">Submit Deposit Record</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-withdraw" style="display:none;">
+      <form class="card" style="max-width:520px;" onsubmit="logWithdraw(event)">
+        <div class="gold" style="font-size:15px;margin-bottom:6px;">Request Withdrawal</div>
+        <div id="wdAvail" class="muted">Available: $0.00 USD</div>
+        <label class="muted">Amount (USD)<input id="wdAmt" type="number" min="1" step="any" required /></label>
+        <label class="muted">Destination<input id="wdDest" type="text" placeholder="Bank or wallet details" required /></label>
+        <button class="btn gold-btn" style="width:100%;margin-top:12px;" type="submit">Submit Withdrawal Request</button>
+      </form>
+    </section>
+
+    <section id="tab-activity" style="display:none;">
+      <div class="grid">
+        <div class="card">
+          <div class="gold" style="margin-bottom:8px;">Transactions</div>
+          <div id="txList" class="muted">No transactions recorded yet.</div>
+        </div>
+        <div class="card">
+          <div class="gold" style="margin-bottom:8px;">Audit Log</div>
+          <div id="auditList" class="muted">No audit entries yet.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button id="lockBtn" class="lock-btn" type="button" aria-label="Admin Portal" onclick="openAdmin()">&#128274;</button>
+
+  <div id="adminModal" class="modal">
+    <div class="box">
+      <div class="row" style="border-bottom:1px solid var(--line);padding-bottom:10px;">
+        <div class="gold">STECOLD LTD — Admin Control</div>
+        <div>
+          <button id="lockNowBtn" class="btn" type="button" style="display:none;padding:5px 10px;font-size:12px;" onclick="lockAdmin()">Lock</button>
+          <button class="btn" type="button" style="padding:5px 10px;font-size:12px;" onclick="closeAdmin()">Close</button>
+        </div>
+      </div>
+
+      <div id="pinGate" style="max-width:340px;margin:18px auto;">
+        <label class="muted">Admin PIN<input id="pinInput" type="password" inputmode="numeric" /></label>
+        <div class="row" style="margin-top:8px;">
+          <button class="btn" type="button" onclick="togglePin()">Show / Hide</button>
+          <button class="btn gold-btn" type="button" onclick="unlockAdmin()">Unlock</button>
+        </div>
+        <div id="pinErr" class="muted" style="color:#f87171;margin-top:8px;"></div>
+      </div>
+
+      <div id="adminPanel" style="display:none;margin-top:14px;">
+        <div class="row">
+          <select id="clientSelect" style="max-width:260px;margin-top:0;" onchange="switchClient()"></select>
+          <div class="row" style="gap:6px;">
+            <input id="adjAmt" type="number" min="1" step="any" placeholder="USD" style="width:110px;margin-top:0;" />
+            <button class="btn ok" type="button" onclick="adjustBalance(1)">+ Credit</button>
+            <button class="btn no" type="button" onclick="adjustBalance(-1)">- Debit</button>
+          </div>
+        </div>
+
+        <form class="grid" style="margin-top:14px;" onsubmit="addClient(event)">
+          <input id="newCliName" type="text" placeholder="New client name" required style="margin-top:0;" />
+          <input id="newCliEmail" type="email" placeholder="Client email" required style="margin-top:0;" />
+          <button class="btn gold-btn" type="submit">Add Client</button>
+        </form>
+
+        <div class="card" style="margin-top:14px;">
+          <div class="gold" style="font-size:13px;margin-bottom:8px;">Pending Queue</div>
+          <div id="queueList" class="muted">No pending requests.</div>
+        </div>
+
+        <form class="card" style="margin-top:14px;" onsubmit="addAnnouncement(event)">
+          <div class="gold" style="font-size:13px;">Post Announcement</div>
+          <input id="annTitle" type="text" placeholder="Headline" required />
+          <textarea id="annBody" rows="2" placeholder="Details" required></textarea>
+          <button class="btn gold-btn" style="margin-top:10px;" type="submit">Publish</button>
+        </form>
+      </div>
     </div>
   </div>
 
   <script>
-    function showTab(name) {
-      document.getElementById('p-over').style.display = name === 'over' ? 'block' : 'none';
-      document.getElementById('p-dep').style.display = name === 'dep' ? 'block' : 'none';
-      document.getElementById('t-over').classList.toggle('active', name === 'over');
-      document.getElementById('t-dep').classList.toggle('active', name === 'dep');
+    const KEY = "stecold_plain_v2";
+    const ASSETS = [
+      ["BTC","Bitcoin","$89,420.50","+2.34%"],
+      ["ETH","Ethereum","$3,315.80","+1.68%"],
+      ["SOL","Solana","$214.25","+4.12%"],
+      ["BNB","BNB","$642.10","+0.92%"],
+      ["XRP","Ripple","$1.42","-0.65%"]
+    ];
+    const DEFAULT_STATE = {
+      clients: [{ id:"c1", name:"Nwoko Chidubem", email:"chidubem@example.com", balance:2500 }],
+      activeId: "c1",
+      tx: [],
+      audit: [],
+      announcements: [{ title:"Verified Transaction Policy", body:"Send NGN transfer screenshots on Telegram to @atalie_sterling." }]
+    };
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
-    function copyAcc() {
-      navigator.clipboard?.writeText('9850324487').catch(()=>{});
-      document.getElementById('copied').textContent = 'Copied';
-    }
-    function openModal() { document.getElementById('modal').classList.add('show'); }
-    function closeModal() { document.getElementById('modal').classList.remove('show'); }
-    function checkPin() {
-      const v = document.getElementById('pin').value;
-      const m = document.getElementById('msg');
-      if (v === '2905') {
-        m.textContent = 'Unlocked (local browser session).';
-        document.getElementById('lockBtn').classList.add('open');
-      } else {
-        m.textContent = 'Incorrect PIN.';
+
+    function loadState() {
+      try {
+        const s = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (!s || !Array.isArray(s.clients) || !s.clients.length) return structuredClone(DEFAULT_STATE);
+        return {
+          clients: s.clients.map(c => ({ id: String(c.id), name: String(c.name || "Client"), email: String(c.email || ""), balance: Number(c.balance) || 0 })),
+          activeId: String(s.activeId || s.clients[0].id),
+          tx: Array.isArray(s.tx) ? s.tx : [],
+          audit: Array.isArray(s.audit) ? s.audit : [],
+          announcements: Array.isArray(s.announcements) && s.announcements.length ? s.announcements : DEFAULT_STATE.announcements
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
       }
     }
+
+    let state = loadState();
+    let unlocked = false, lockTimer = null;
+
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+    function fmt(n) { const v = Number.isFinite(Number(n)) ? Number(n) : 0; return "$" + v.toLocaleString("en-US", { minimumFractionDigits:2, maximumFractionDigits:2 }) + " USD"; }
+    function activeClient() { return state.clients.find(c => c.id === state.activeId) || state.clients[0]; }
+    function showNotice(msg) { document.getElementById("noticeText").textContent = msg; document.getElementById("noticeBox").style.display = "flex"; }
+    function hideNotice() { document.getElementById("noticeBox").style.display = "none"; }
+    function logAudit(msg) { state.audit.unshift(msg + " · " + new Date().toLocaleTimeString()); state.audit = state.audit.slice(0,30); }
+
+    function setTab(name) {
+      ["overview","markets","deposit","withdraw","activity"].forEach(t => {
+        document.getElementById("tab-" + t).style.display = t === name ? "block" : "none";
+        document.querySelector('[data-tab="' + t + '"]').classList.toggle("active", t === name);
+      });
+    }
+
+    function copyAcc() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText("9850324487").catch(() => {});
+      }
+      document.getElementById("copyStatus").textContent = "Copied";
+      setTimeout(() => { document.getElementById("copyStatus").textContent = ""; }, 2000);
+    }
+
+    function logDeposit(e) {
+      e.preventDefault();
+      const amt = Number(document.getElementById("depAmt").value);
+      const ref = document.getElementById("depRef").value.trim() || "Manual Transfer";
+      if (!Number.isFinite(amt) || amt <= 0) return;
+      const c = activeClient();
+      state.tx.unshift({ id: "t" + Date.now(), kind: "deposit", label: "Deposit ₦" + amt.toLocaleString() + " (" + ref + ") — " + c.name, status: "Pending", amountNGN: amt, clientId: c.id });
+      logAudit("Deposit logged for " + c.name);
+      save(); render(); e.target.reset();
+      showNotice("Deposit logged. Attach screenshot on Telegram to @atalie_sterling.");
+    }
+
+    function logWithdraw(e) {
+      e.preventDefault();
+      const amt = Number(document.getElementById("wdAmt").value);
+      const dest = document.getElementById("wdDest").value.trim();
+      const c = activeClient();
+      if (!Number.isFinite(amt) || amt <= 0 || amt > c.balance) { showNotice("Insufficient balance."); return; }
+      state.tx.unshift({ id: "t" + Date.now(), kind: "withdraw", label: "Withdrawal " + fmt(amt) + " to " + dest + " — " + c.name, status: "Pending", amountUSD: amt, clientId: c.id });
+      logAudit("Withdrawal requested by " + c.name);
+      save(); render(); e.target.reset();
+      showNotice("Withdrawal request queued.");
+    }
+
+    function decideTx(id, decision) {
+      const item = state.tx.find(t => t.id === id);
+      if (!item || item.status !== "Pending") return;
+      const client = state.clients.find(c => c.id === item.clientId) || activeClient();
+      if (decision === "Approved" && item.kind === "withdraw") {
+        if (client.balance < item.amountUSD) { showNotice("Client balance is lower than withdrawal."); return; }
+        client.balance = Math.max(0, Number((client.balance - item.amountUSD).toFixed(2)));
+      }
+      item.status = decision;
+      logAudit(decision + " " + item.kind + " for " + client.name);
+      save(); render(); showNotice("Marked " + decision + ".");
+    }
+
+    function openAdmin() { document.getElementById("pinErr").textContent = ""; document.getElementById("adminModal").classList.add("show"); }
+    function closeAdmin() { document.getElementById("adminModal").classList.remove("show"); }
+    function togglePin() { const i = document.getElementById("pinInput"); i.type = i.type === "password" ? "text" : "password"; }
+
+    function unlockAdmin() {
+      if (document.getElementById("pinInput").value === "2905") {
+        unlocked = true;
+        document.getElementById("pinErr").textContent = "";
+        document.getElementById("pinGate").style.display = "none";
+        document.getElementById("adminPanel").style.display = "block";
+        document.getElementById("lockNowBtn").style.display = "inline-block";
+        document.getElementById("lockBtn").classList.add("open");
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(lockAdmin, 5 * 60 * 1000);
+      } else {
+        document.getElementById("pinErr").textContent = "Incorrect PIN.";
+      }
+    }
+
+    function lockAdmin() {
+      unlocked = false;
+      clearTimeout(lockTimer);
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinGate").style.display = "block";
+      document.getElementById("adminPanel").style.display = "none";
+      document.getElementById("lockNowBtn").style.display = "none";
+      document.getElementById("lockBtn").classList.remove("open");
+    }
+
+    function switchClient() { state.activeId = document.getElementById("clientSelect").value; save(); render(); }
+    function adjustBalance(dir) {
+      const val = Number(document.getElementById("adjAmt").value);
+      if (!Number.isFinite(val) || val <= 0) return;
+      const c = activeClient();
+      c.balance = Math.max(0, Number((c.balance + dir * val).toFixed(2)));
+      logAudit((dir > 0 ? "Credited " : "Debited ") + fmt(val) + " on " + c.name);
+      document.getElementById("adjAmt").value = "";
+      save(); render(); showNotice("Balance updated.");
+    }
+
+    function addClient(e) {
+      e.preventDefault();
+      const name = document.getElementById("newCliName").value.trim();
+      const email = document.getElementById("newCliEmail").value.trim();
+      if (!name || !email) return;
+      const id = "c" + Date.now();
+      state.clients.push({ id, name, email, balance: 0 });
+      state.activeId = id;
+      logAudit("Added client " + name);
+      e.target.reset(); save(); render(); showNotice("Client added.");
+    }
+
+    function addAnnouncement(e) {
+      e.preventDefault();
+      state.announcements.unshift({ title: document.getElementById("annTitle").value.trim(), body: document.getElementById("annBody").value.trim() });
+      logAudit("Posted announcement");
+      e.target.reset(); save(); render(); showNotice("Announcement published.");
+    }
+
+    function render() {
+      const c = activeClient();
+      document.getElementById("hdrBalance").textContent = fmt(c.balance);
+      document.getElementById("overviewBalance").textContent = fmt(c.balance);
+      document.getElementById("wdAvail").textContent = "Available: " + fmt(c.balance);
+      document.getElementById("clientName").textContent = c.name;
+
+      document.getElementById("announcementsList").innerHTML = state.announcements
+        .map(a => '<div class="item"><strong>' + esc(a.title) + '</strong><div class="muted">' + esc(a.body) + '</div></div>')
+        .join("");
+
+      document.getElementById("marketCards").innerHTML = ASSETS
+        .map(a => '<div class="card"><strong>' + esc(a[0]) + '</strong> <span class="muted">' + esc(a[1]) + '</span><div style="font-size:16px;margin-top:6px;">' + esc(a[2]) + '</div><div class="muted">' + esc(a[3]) + '</div></div>')
+        .join("");
+
+      document.getElementById("txList").innerHTML = state.tx.length
+        ? state.tx.map(t => '<div class="item">' + esc(t.label) + ' — <strong>' + esc(t.status) + '</strong></div>').join("")
+        : "No transactions recorded yet.";
+
+      document.getElementById("auditList").innerHTML = state.audit.length
+        ? state.audit.map(t => '<div class="item">' + esc(t) + '</div>').join("")
+        : "No audit entries yet.";
+
+      const pending = state.tx.filter(t => t.status === "Pending");
+      document.getElementById("queueList").innerHTML = pending.length
+        ? pending.map(t => '<div class="item row"><span>' + esc(t.label) + '</span><span><button class="btn ok" type="button" style="padding:4px 8px;font-size:12px;" onclick="decideTx(\'' + esc(t.id) + '\',\'Approved\')">Approve</button> <button class="btn no" type="button" style="padding:4px 8px;font-size:12px;" onclick="decideTx(\'' + esc(t.id) + '\',\'Rejected\')">Reject</button></span></div>').join("")
+        : "No pending requests.";
+
+      document.getElementById("clientSelect").innerHTML = state.clients
+        .map(x => '<option value="' + esc(x.id) + '"' + (x.id === state.activeId ? ' selected' : '') + '>' + esc(x.name) + ' (' + fmt(x.balance) + ')</option>')
+        .join("");
+    }
+
+    render();
   </script>
 </body>
 </html>
