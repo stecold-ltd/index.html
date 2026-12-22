@@ -44,6 +44,8 @@
     .hidden { display: none !important; }
     .pill { display: inline-block; padding: 2px 6px; border-radius: 99px; font-size: 10px; font-weight: 700; }
     .pill-vip { background: #111; color: var(--gold); }
+    .pill-active { background: #dcfce7; color: #166534; }
+    .pill-pending { background: #fef3c7; color: #92400e; }
     .asset-card { border: 1px solid var(--line); border-radius: 8px; padding: 9px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
     .asset-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
     .asset-sym { font-weight: 800; font-size: 12px; }
@@ -65,6 +67,10 @@
     .toolbar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
     .toolbar input, .toolbar select { padding: 6px 9px; border: 1px solid #d2cbc0; border-radius: 6px; font-size: 12px; background: #fff; }
     .toolbar input { flex: 1; min-width: 170px; }
+    .table-wrap { overflow-x: auto; max-height: 300px; overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    th, td { padding: 5px 7px; border-bottom: 1px solid #ede7dc; text-align: left; white-space: nowrap; }
+    th { position: sticky; top: 0; background: #141414; color: var(--gold); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; }
     #modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 9500; display: flex; justify-content: center; align-items: center; padding: 12px; }
     .modal-card { width: 100%; max-width: 580px; background: #fff; border-radius: 12px; padding: 14px; border: 1px solid var(--line); }
     .big-chart { width: 100%; height: 200px; background: #0d0d0d; border-radius: 8px; }
@@ -95,9 +101,10 @@
       <div class="field" style="margin-top:10px;">
         <label id="invest-min-label" for="invest-amount">Investment Amount (USD)</label>
         <input id="invest-amount" type="number" step="0.01" />
+        <div id="modal-avail-bal" class="status-note">Available base balance: $0.00</div>
       </div>
       <button id="confirm-invest-btn" class="btn btn-primary" type="button">Invest Now</button>
-      <div id="invest-err" class="status-note" style="color:#a81c1c;"></div>
+      <div id="invest-err" class="status-note" style="color:#a81c1c; font-weight:700;"></div>
     </div>
   </div>
 
@@ -184,7 +191,28 @@
         <div class="card">
           <strong style="font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em;">Assets Possessed (Wallet Holdings)</strong>
           <div id="holdings-grid" class="holdings-grid">
-            <div class="status-note">No invested assets yet. Open Assets to invest.</div>
+            <div class="status-note">No invested assets yet. Deposit funds, then open Assets (220+) to invest.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar" style="margin-bottom:6px;">
+            <strong style="font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em;">Investors Directory (10,000)</strong>
+            <input id="inv-search" type="text" placeholder="Search investor name, country, or status..." />
+            <span id="inv-count" class="status-note" style="margin:0;"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Investor</th><th>Country</th><th>Allocation</th><th>Yield</th><th>Status</th></tr>
+              </thead>
+              <tbody id="inv-tbody"></tbody>
+            </table>
+          </div>
+          <div class="toolbar" style="margin-top:8px; margin-bottom:0; justify-content:space-between;">
+            <button id="inv-prev" class="btn btn-outline" type="button">Previous</button>
+            <span id="inv-page" class="status-note" style="margin:0;">Page 1</span>
+            <button id="inv-next" class="btn btn-outline" type="button">Next</button>
           </div>
         </div>
       </div>
@@ -354,9 +382,27 @@
     });
     const assetMap = Object.fromEntries(assets.map((a) => [a.sym, a]));
 
+    const FIRST = ["Amina","Tariq","Tunde","Chinedu","Zara","Chloe","Sophia","Kwame","Ngozi","Darius","Kofi","Mateo","Fatima","Nadia","Elena","Leo","Sadiq","Ibrahim","Hanna","Lucas","Maya","Amir","Victor","Grace","Daniel","Samuel","Klara","Noah","Omar","Rania","Tessa","Caleb","David","Mina","Kenji","Priya","Arjun","Lina","Yusuf","Femi"];
+    const LAST = ["Alvarez","Cole","Nwosu","Bennett","Diaz","Silva","Mensah","Eze","Chen","Patel","Ward","Bello","Adeyemi","Sanni","Grant","Okafor","Bakr","Keller","Osei","Ramos","Haddad","Brooks","Kalu","Umeh","Ike","Sato","Nair","Costa","Farah","Jide","Tosin","Madu","Adebayo","Benson","Clark","Foster","Hayes","Lopez","Morris","Reed"];
+    const COUNTRIES = ["Nigeria","Germany","UK","USA","Canada","Ghana","UAE","South Africa","Kenya","France","Singapore","Netherlands"];
+    const STATUSES = ["Active","Active","Active","VIP","Pending"];
+
+    const allInvestors = new Array(10000);
+    for (let i = 0; i < 10000; i++) {
+      const fn = FIRST[i % FIRST.length];
+      const ln = LAST[Math.floor(i / FIRST.length) % LAST.length];
+      const c = COUNTRIES[(i * 7) % COUNTRIES.length];
+      const amt = 1250 + ((i * 379) % 94500);
+      const yld = ((i * 13) % 42) / 10 + 0.8;
+      const st = STATUSES[(i * 3) % STATUSES.length];
+      allInvestors[i] = { id: i + 1, name: `${fn} ${ln}`, country: c, amount: amt, yield: `+${yld.toFixed(1)}%`, status: st };
+    }
+    let filteredInvestors = allInvestors;
+
     const state = {
       mode: "signup", user: null, uid: null, baseBalance: 0, balancePct: 0,
-      holdings: {}, unsubUser: null, unsubChat: null, modalSym: null, assetPage: 1, pageSize: 24
+      holdings: {}, unsubUser: null, unsubChat: null, modalSym: null,
+      assetPage: 1, pageSize: 24, invPage: 1, invPageSize: 100
     };
 
     const fmtUSD = (n) => "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -366,6 +412,35 @@
       const min = Math.min(...series), max = Math.max(...series), span = max - min || 1;
       return series.map((v, i) => `${((i / (series.length - 1)) * w).toFixed(1)},${(h - pad - ((v - min) / span) * (h - pad * 2)).toFixed(1)}`).join(" ");
     }
+
+    function renderInvestors() {
+      const total = filteredInvestors.length;
+      const pages = Math.max(1, Math.ceil(total / state.invPageSize));
+      if (state.invPage > pages) state.invPage = pages;
+      const start = (state.invPage - 1) * state.invPageSize;
+      const slice = filteredInvestors.slice(start, start + state.invPageSize);
+
+      document.getElementById("inv-tbody").innerHTML = slice.map((r) => {
+        const cls = r.status === "VIP" ? "pill-vip" : (r.status === "Active" ? "pill-active" : "pill-pending");
+        return `<tr><td>${r.id}</td><td>${r.name}</td><td>${r.country}</td><td>${fmtUSD(r.amount)}</td><td class="up">${r.yield}</td><td><span class="pill ${cls}">${r.status}</span></td></tr>`;
+      }).join("");
+      document.getElementById("inv-count").textContent = `Showing ${total ? start + 1 : 0}–${Math.min(start + state.invPageSize, total)} of ${total.toLocaleString()}`;
+      document.getElementById("inv-page").textContent = `Page ${state.invPage} / ${pages}`;
+    }
+
+    document.getElementById("inv-search").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      filteredInvestors = q
+        ? allInvestors.filter((r) => r.name.toLowerCase().includes(q) || r.country.toLowerCase().includes(q) || r.status.toLowerCase().includes(q))
+        : allInvestors;
+      state.invPage = 1;
+      renderInvestors();
+    });
+    document.getElementById("inv-prev").onclick = () => { if (state.invPage > 1) { state.invPage--; renderInvestors(); } };
+    document.getElementById("inv-next").onclick = () => {
+      const pages = Math.max(1, Math.ceil(filteredInvestors.length / state.invPageSize));
+      if (state.invPage < pages) { state.invPage++; renderInvestors(); }
+    };
 
     function renderOverview() {
       const liveBal = state.baseBalance * (1 + state.balancePct / 100);
@@ -391,7 +466,7 @@
       const entries = Object.entries(state.holdings || {}).filter(([, amt]) => Number(amt) > 0);
       const grid = document.getElementById("holdings-grid");
       if (!entries.length) {
-        grid.innerHTML = `<div class="status-note">No invested assets yet. Open Assets (220+) to invest.</div>`;
+        grid.innerHTML = `<div class="status-note">No invested assets yet. Deposit funds, then open Assets (220+) to invest.</div>`;
       } else {
         grid.innerHTML = entries.map(([sym, amt]) => {
           const a = assetMap[sym] || { name: sym, pct: 0 };
@@ -478,6 +553,7 @@
       pctEl.textContent = fmtPct(a.pct);
       pctEl.className = `delta ${a.pct >= 0 ? "up" : "down"}`;
       document.getElementById("modal-line").setAttribute("points", polylinePts(a.series, 540, 200, 14));
+      document.getElementById("modal-avail-bal").textContent = `Available base balance: ${fmtUSD(state.baseBalance)}`;
     }
 
     window.openAssetModal = (sym) => {
@@ -494,8 +570,13 @@
     document.getElementById("confirm-invest-btn").onclick = async () => {
       const a = assetMap[state.modalSym];
       const amt = Number(document.getElementById("invest-amount").value);
+      const errEl = document.getElementById("invest-err");
       if (!amt || amt < a.minInvest) {
-        document.getElementById("invest-err").textContent = `Minimum investment for ${a.sym} is $${a.minInvest}.`;
+        errEl.textContent = `Minimum investment for ${a.sym} is $${a.minInvest}.`;
+        return;
+      }
+      if (amt > Number(state.baseBalance || 0)) {
+        errEl.textContent = `Insufficient balance (${fmtUSD(state.baseBalance)} available). Deposit funds before investing.`;
         return;
       }
       document.getElementById("modal-backdrop").classList.add("hidden");
@@ -503,7 +584,7 @@
 
       await showLoader(`Allocating $${amt.toFixed(2)} into ${a.sym}...`, 3000);
       const nextHoldings = { ...state.holdings, [a.sym]: Number(state.holdings[a.sym] || 0) + amt };
-      const nextBase = Number(state.baseBalance || 0) + amt;
+      const nextBase = Math.max(0, Number(state.baseBalance || 0) - amt);
 
       await updateDoc(doc(db, "users", state.uid), { holdings: nextHoldings, balance: nextBase });
       await addDoc(collection(db, "investments"), { uid: state.uid, email: state.user.email, username: state.user.username, asset: a.sym, amount: amt, ts: Date.now() });
@@ -574,6 +655,7 @@
       document.getElementById("session-meta").textContent = `Client: ${data.username || data.email} · ${data.email}`;
       attachListeners(uid);
       renderOverview();
+      renderInvestors();
     }
 
     document.getElementById("auth-form").addEventListener("submit", async (e) => {
@@ -612,6 +694,7 @@
         document.getElementById("page-" + p).classList.toggle("hidden", p !== page);
       });
       if (page === "assets") renderAssetsGrid();
+      if (page === "overview") renderInvestors();
     }
 
     document.querySelectorAll("nav.nav button").forEach((btn) => {
@@ -654,6 +737,7 @@
     document.getElementById("susp-logout").onclick = logout;
 
     renderOverview();
+    renderInvestors();
   </script>
 </body>
 </html>
